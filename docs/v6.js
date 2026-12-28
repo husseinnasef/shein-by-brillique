@@ -702,6 +702,8 @@ function watchPh(node){ paintPh(node); }
     });
     document.querySelectorAll('[data-sub]').forEach(function (b) {
       b.addEventListener('click', function () {
+        /* a sub-chip always means a sub-shelf of Electronics, wherever it is tapped */
+        dept = 'electronics';
         sub = b.getAttribute('data-sub');
         paint();
       });
