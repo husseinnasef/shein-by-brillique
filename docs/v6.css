@@ -1311,12 +1311,14 @@ html.theming body,html.theming body *{transition:background-color .42s ease,colo
 }
 
 /* ================= v10.6 - the type never flashes, jumps or snaps ================= */
-[data-i18n],[data-i18n-html],.hero-title,.hero-sub,.foot-brand,.owner-name{
-  transition:opacity .18s ease,transform .18s ease}
-html.lang-fade [data-i18n],html.lang-fade [data-i18n-html],
+/* only words that change with the language fade; the header mark and the order
+   bar keep their text and their place. Nothing is ever taken out of the flow. */
+[data-i18n]:not(.fab-label),[data-i18n-html],.hero-title,.hero-sub,.foot-brand,.owner-name{
+  transition:opacity .18s ease}
+html.lang-fade [data-i18n]:not(.fab-label),html.lang-fade [data-i18n-html],
 html.lang-fade .hero-title,html.lang-fade .hero-sub,
 html.lang-fade .foot-brand,html.lang-fade .owner-name{
-  opacity:0!important;transform:translateY(4px)}
+  opacity:0!important}
 @media (prefers-reduced-motion:reduce){
   [data-i18n],[data-i18n-html],.hero-title,.hero-sub,.foot-brand,.owner-name{transition:none!important}
   html.lang-fade [data-i18n],html.lang-fade [data-i18n-html],
@@ -1325,6 +1327,6 @@ html.lang-fade .foot-brand,html.lang-fade .owner-name{
 }
 
 /* the swap itself happens while the words are out of the flow, so nothing moves */
-html.lang-fade-swap [data-i18n],html.lang-fade-swap [data-i18n-html],
+html.lang-fade-swap [data-i18n]:not(.fab-label),html.lang-fade-swap [data-i18n-html],
 html.lang-fade-swap .hero-title,html.lang-fade-swap .hero-sub,
 html.lang-fade-swap .foot-brand,html.lang-fade-swap .owner-name{visibility:hidden!important}
