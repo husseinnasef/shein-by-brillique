@@ -1,0 +1,18 @@
+name: cleanup-rejected-builds
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove old builds
+        run: |
+          git rm -q --ignore-unmatch "docs/brillique-shop.html" "docs/brillique-store.html" "docs/store.html" "docs/shop4.html" "docs/index (5).html" "index (2).html" "index (3).html" "index (4).html" "shein-by-brillique.html" ".github/workflows/cleanup-rejected-builds.yml"
+          git config user.name "brillique-cleanup"
+          git config user.email "cleanup@users.noreply.github.com"
+          git commit -m "Remove rejected builds" || exit 0
+          git push
