@@ -1068,3 +1068,8 @@ section{padding-bottom:max(clamp(64px,8vw,120px),104px)}
   .fab svg{width:23px;height:23px}
   section{padding-bottom:max(clamp(64px,8vw,120px),112px)}
 }
+
+/* v8.3: the floating button hides while it would cover a control */
+.fab{transition:transform .35s var(--ease),opacity .3s,box-shadow .3s}
+.fab--off{opacity:0!important;transform:translateY(14px) scale(.86)!important;pointer-events:none!important}
+@media (max-width:560px){.depts,.subdepts{margin-bottom:64px!important}}
