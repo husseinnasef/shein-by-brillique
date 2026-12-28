@@ -250,7 +250,7 @@ section.alt{background:var(--bg-2);transition:background .5s var(--ease)}
 .kicker .rule{display:block;width:clamp(26px,5vw,64px);height:1px;background:var(--pink);opacity:.8}
 .sec-head{max-width:760px}
 .sec-head h2{font-size:clamp(40px,7vw,86px)}
-.sec-lede{margin-top:18px;max-width:60ch;color:var(--muted);font-size:clamp(14px,1.5vw,17px)}
+.sec-lede{margin-top:18px;max-width:min(60ch,100%);color:var(--muted);font-size:clamp(14px,1.5vw,17px)}
 .count{margin-top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
 
 /* ---------- hero ---------- */
@@ -276,7 +276,7 @@ section.alt{background:var(--bg-2);transition:background .5s var(--ease)}
 }
 .hero-sub{margin-top:6px;font-family:var(--font-display);font-style:italic;font-weight:600;
   font-size:clamp(18px,3.4vw,34px);color:var(--pink);letter-spacing:.02em}
-.lede{margin:22px auto 0;max-width:46ch;color:var(--muted);font-size:clamp(14px,1.7vw,18px)}
+.lede{margin:22px auto 0;max-width:min(46ch,100%);color:var(--muted);font-size:clamp(14px,1.7vw,18px)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -296,7 +296,7 @@ section.alt{background:var(--bg-2);transition:background .5s var(--ease)}
   filter:drop-shadow(0 0 10px rgba(232,99,155,.22));transition:transform .5s var(--ease),opacity .4s}
 .pledges li:hover .rose{transform:translateY(-3px) rotate(-3deg);opacity:1}
 .rose-img{width:clamp(46px,4.4vw,58px);height:auto;stroke:none;fill:none;opacity:1;filter:drop-shadow(0 10px 20px rgba(232,99,155,.35))}
-.pledges span{font-size:clamp(12.5px,1.35vw,14.5px);color:var(--muted);line-height:1.5;max-width:24ch}
+.pledges span{font-size:clamp(12.5px,1.35vw,14.5px);color:var(--muted);line-height:1.5;max-width:min(24ch,100%)}
 
 /* ---------- band ---------- */
 .band{overflow:hidden;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
@@ -323,7 +323,7 @@ section.alt{background:var(--bg-2);transition:background .5s var(--ease)}
   border:1px solid var(--line);color:var(--pink)}
 .ask-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
 .ask h3{font-size:15px;font-weight:700}
-.ask p{margin-top:6px;font-size:13.5px;color:var(--muted);max-width:70ch}
+.ask p{margin-top:6px;font-size:13.5px;color:var(--muted);max-width:min(70ch,100%)}
 
 .gate{margin-top:clamp(26px,3.6vw,40px);padding:clamp(22px,3vw,32px);border-radius:24px;
   border:1px solid var(--line);background:var(--panel);text-align:center}
@@ -373,7 +373,7 @@ html[data-theme="light"] .card-acts{background:linear-gradient(180deg,transparen
 /* ---------- owner ---------- */
 .owner-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(20px,3.4vw,48px);
   align-items:start;margin-top:clamp(24px,3.4vw,40px)}
-.owner-story p{color:var(--muted);font-size:clamp(14px,1.5vw,16.5px);margin-top:14px;max-width:62ch}
+.owner-story p{color:var(--muted);font-size:clamp(14px,1.5vw,16.5px);margin-top:14px;max-width:min(62ch,100%)}
 .story-title{font-family:var(--font-display);font-style:italic;font-weight:900;font-size:clamp(20px,2.6vw,30px)}
 .owner-story em{color:var(--fg);font-style:italic}
 .spell{font-family:var(--font-display);font-style:italic;font-weight:900;color:var(--pink);letter-spacing:.02em}
@@ -470,10 +470,10 @@ html[data-theme="light"] .card-acts{background:linear-gradient(180deg,transparen
 /* instant strip */
 .instant-strip{padding:clamp(46px,7vw,96px) 0 clamp(30px,4vw,56px);position:relative}
 .strip-in{display:grid;gap:clamp(20px,3vw,34px)}
-.strip-head{max-width:60ch}
+.strip-head{max-width:min(60ch,100%)}
 .strip-title{font-family:var(--font-display);font-weight:900;font-size:clamp(26px,3.6vw,44px);line-height:1.05;
   letter-spacing:-.01em;margin:10px 0 12px}
-.strip-lede{color:var(--muted);font-size:clamp(14px,1.5vw,17px);line-height:1.6;max-width:52ch}
+.strip-lede{color:var(--muted);font-size:clamp(14px,1.5vw,17px);line-height:1.6;max-width:min(52ch,100%)}
 .strip-rail{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory;
   scrollbar-width:thin;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
 .strip-rail::-webkit-scrollbar{height:6px}
@@ -509,7 +509,7 @@ html[data-theme="light"] .card-acts{background:linear-gradient(180deg,transparen
 .subdepts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;animation:fadeUp .5s var(--ease)}
 .subdepts[hidden]{display:none}
 .chip-sm{padding:7px 13px;font-size:12px}
-.shop-note{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 18px;max-width:70ch}
+.shop-note{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 18px;max-width:min(70ch,100%)}
 .shop-note b{color:var(--pink);font-weight:700}
 
 .badge{position:absolute;top:10px;left:10px;z-index:3;padding:5px 10px;border-radius:99px;
@@ -756,7 +756,6 @@ html,body{max-width:100%;overflow-x:clip}
 img,svg{max-width:100%}
 
 /* ---- no element may run past the screen ---- */
-.lede{max-width:min(46ch,100%)}
 .hero-sub{color:var(--solid);max-width:100%;overflow-wrap:anywhere}
 html[data-theme="light"] .hero-sub{color:#c22268}
 .btn{white-space:nowrap;flex:0 0 auto;max-width:100%}
@@ -826,6 +825,13 @@ html[data-lang="ar"] .intro-word{
 html[data-lang="ar"] .hero-title{font-size:clamp(44px,8.6vw,104px);line-height:1.2;padding-bottom:.06em}
 html[data-lang="ar"] .hero-sub{font-family:var(--font-ar-display);font-weight:400;font-size:clamp(17px,3.2vw,30px)}
 html[data-lang="ar"] .lede{font-size:clamp(14.5px,1.7vw,17.5px);line-height:1.95}
+html[data-lang="ar"] .lede{max-width:min(40ch,92%)}
+html[data-lang="ar"] .sec-lede{max-width:min(46ch,94%)}
+html[data-lang="ar"] .strip-lede{max-width:min(42ch,94%)}
+html[data-lang="ar"] .owner-story p{max-width:min(48ch,94%)}
+html[data-lang="ar"] .ask p{max-width:min(48ch,94%)}
+html[data-lang="ar"] .shop-note{max-width:min(48ch,94%)}
+html[data-lang="ar"] .steps p{max-width:min(48ch,94%)}
 html[data-lang="ar"] .nav-links a,html[data-lang="ar"] .mono,html[data-lang="ar"] .kicker,
 html[data-lang="ar"] .eyebrow,html[data-lang="ar"] .terms-head{letter-spacing:0}
 
