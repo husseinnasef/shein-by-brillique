@@ -122,6 +122,17 @@ function watchPh(node){ paintPh(node); }
       "foot.line": "Clothes on order, accessories in hand.",
       "badge.instant": "In hand",
       "price.tag": "Price",
+      "tl.dress": "Dress",
+      "tl.top": "Top",
+      "tl.trousers": "Trousers",
+      "tl.bag": "Bag",
+      "tl.necklace": "Necklace",
+      "tl.bracelet": "Bracelet",
+      "tl.ring": "Ring",
+      "tl.earrings": "Earrings",
+      "tl.watch": "Watch",
+      "tl.keychain": "Keyring",
+
       "grid.loading": "Getting the shelf ready…",
       "grid.empty": "Try another shelf.",
       "aria.ig": "Open this piece on Instagram",
@@ -222,6 +233,17 @@ function watchPh(node){ paintPh(node); }
       "foot.line": "هدوم بالأوردر، وإكسسوارز في إيدك.",
       "badge.instant": "متوفر",
       "price.tag": "السعر",
+      "tl.dress": "فستان",
+      "tl.top": "توب",
+      "tl.trousers": "بنطلون",
+      "tl.bag": "شنطة",
+      "tl.necklace": "عقد",
+      "tl.bracelet": "إسورة",
+      "tl.ring": "خاتم",
+      "tl.earrings": "حلق",
+      "tl.watch": "ساعة",
+      "tl.keychain": "ميدالية",
+
       "grid.loading": "بنجهّز الرف…",
       "grid.empty": "جرّبي رف تاني.",
       "aria.ig": "افتحي القطعة على إنستجرام",
@@ -614,6 +636,12 @@ function watchPh(node){ paintPh(node); }
       var b = el('span', 'badge', t('badge.instant'));
       c.appendChild(b);
     }
+    if (p.tl) {
+      var tl = el('span', 'tlabel');
+      tl.setAttribute('data-tl', p.tl);
+      tl.textContent = t('tl.' + p.tl);
+      c.appendChild(tl);
+    }
     if (p.pr) {
       var pr = el('span', 'price');
       pr.setAttribute('data-v', p.pr);
@@ -697,6 +725,8 @@ function watchPh(node){ paintPh(node); }
       if (b) b.textContent = t('badge.instant');
       var pr = cards[i].querySelector('.price');
       if (pr) pr.textContent = t('price.tag') + ' ' + pr.getAttribute('data-v');
+      var tl = cards[i].querySelector('.tlabel');
+      if (tl) tl.textContent = t('tl.' + tl.getAttribute('data-tl'));
     }
   }
 
