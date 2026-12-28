@@ -987,3 +987,57 @@ html .hero-sub{font-size:clamp(18px,2.6vw,26px)!important;line-height:1.3!import
 html[data-lang="ar"] .hero-sub{font-size:clamp(18px,3vw,28px)!important;line-height:1.6!important}
 html .owner-name{font-size:clamp(22px,2.6vw,30px)!important;line-height:1.25!important}
 html[data-lang="ar"] .owner-name,html[data-lang="ar"] .shop-block-title,html[data-lang="ar"] .strip-title,html[data-lang="ar"] .story-title{line-height:1.5!important}
+
+/* ---------- v8.0: three type roles, one layout grid ---------- */
+:root{
+  --font-head:'Marhey','Lemonada Ar',Tahoma,sans-serif;
+  --font-head-latin:'Marhey','Fraunces',Georgia,serif;
+  --sp-1:8px; --sp-2:12px; --sp-3:16px; --sp-4:24px; --sp-5:32px;
+}
+/* role 1 — display: the brand and the hero line */
+html .hero-title,html .brand-name,html .owner-name,html .foot-brand,html .intro-word{font-family:var(--font-display)!important}
+html[data-lang="ar"] .hero-title,html[data-lang="ar"] .brand-name,html[data-lang="ar"] .owner-name,
+html[data-lang="ar"] .foot-brand,html[data-lang="ar"] .intro-word{font-family:var(--font-ar-display)!important;font-style:normal!important}
+/* role 2 — section headings: a different voice */
+html .sec-head h2,html .shop-block-title,html .strip-title,html .story-title{
+  font-family:var(--font-head-latin)!important;font-style:normal!important;font-weight:700!important;letter-spacing:0!important}
+html[data-lang="ar"] .sec-head h2,html[data-lang="ar"] .shop-block-title,
+html[data-lang="ar"] .strip-title,html[data-lang="ar"] .story-title{
+  font-family:var(--font-head)!important;font-style:normal!important;font-weight:700!important}
+/* role 3 — body and card titles */
+html .mode-name,html .steps h3,html .ask h3,html .term h3,html .mode-sub,html .chip,html .contact-row a,
+html .steps p,html .ask p,html .term p,html .note,html .shop-note{
+  font-family:var(--font-body)!important;font-style:normal!important}
+html[data-lang="ar"] .mode-name,html[data-lang="ar"] .steps h3,html[data-lang="ar"] .ask h3,html[data-lang="ar"] .term h3,
+html[data-lang="ar"] .mode-sub,html[data-lang="ar"] .chip,html[data-lang="ar"] .contact-row a{
+  font-family:var(--font-ar-body)!important;font-style:normal!important}
+html .mode-name,html .steps h3,html .ask h3,html .term h3{font-weight:700!important}
+
+/* the shop controls sit on one grid, inside the gutters */
+#shop{padding-inline:var(--gut)!important}
+.modes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:var(--sp-2)!important;margin:var(--sp-4) 0 var(--sp-3)!important}
+.mode{padding:var(--sp-3)!important;display:grid!important;gap:2px!important;align-content:start;height:100%}
+.mode-name{padding-inline:0!important;font-size:16px!important;line-height:1.35!important}
+.mode-n{position:static!important;font-size:12px!important;font-weight:700!important}
+.depts,.subdepts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))!important;gap:var(--sp-1)!important;margin-bottom:var(--sp-2)!important}
+.chip,.chip-sm{width:100%;justify-content:space-between;padding:10px var(--sp-2)!important;font-size:12.5px!important}
+
+/* the card blocks share the same rhythm */
+.terms-grid{gap:var(--sp-2)!important}
+.steps{gap:var(--sp-2)!important}
+.term,.step{height:100%}
+.shop-block{padding:var(--sp-3)!important}
+.owner-block{margin-top:var(--sp-5)!important;padding-top:var(--sp-4)!important}
+
+@media (max-width:560px){
+  .modes{grid-template-columns:1fr!important;gap:var(--sp-2)!important}
+  .mode{grid-template-columns:1fr auto!important;grid-template-areas:"name n" "sub sub"!important;
+    column-gap:var(--sp-2);align-items:start}
+  .mode-name{grid-area:name}
+  .mode-sub{grid-area:sub;margin-top:2px}
+  .mode-n{grid-area:n}
+  .depts,.subdepts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .chip,.chip-sm{font-size:12px!important}
+  .contact-row{gap:var(--sp-1)!important}
+}
