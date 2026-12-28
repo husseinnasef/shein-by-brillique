@@ -164,6 +164,33 @@ def _nodes_from_html(html):
     return out
 
 
+def nodes_from_file(path, user):
+    """Posts read by a logged-out browser session and handed to this script.
+
+    The browser route exists because Instagram refuses this machine's own
+    requests. A session that can see the profile writes what it saw here, and
+    this script does everything else: dedupe, classify, write.
+    """
+    with open(path, encoding='utf-8') as f:
+        doc = json.load(f)
+    nodes = doc.get(user) or []
+    out = []
+    for n in nodes:
+        code = (n.get('code') or '').strip()
+        if not code:
+            continue
+        out.append({
+            'code': code,
+            'ts': 0,
+            'date': (n.get('date') or '').strip(),
+            'cap': n.get('cap') or '',
+            'img': n.get('img') or '',
+        })
+    if not out:
+        raise FetchError('browser file has no posts for @%s' % user)
+    return out
+
+
 def discover(user):
     """Return the posts visible on a profile, newest first. Loud on failure."""
     errors = []
@@ -334,6 +361,8 @@ def main():
     ap = argparse.ArgumentParser(description='Sync the Brillique catalogue from Instagram.')
     ap.add_argument('--dry-run', action='store_true', help='report what would change, write nothing')
     ap.add_argument('--limit', type=int, default=30, help='posts to inspect per account')
+    ap.add_argument('--nodes-file', default=None,
+                    help='posts read by a logged-out browser session (JSON keyed by account)')
     args = ap.parse_args()
 
     records = load_catalogue()
@@ -343,7 +372,11 @@ def main():
     added, failures = [], []
     for account in ACCOUNTS:
         try:
-            nodes = discover(account)
+            if args.nodes_file:
+                nodes = nodes_from_file(args.nodes_file, account)
+                print('  %s: %d posts via browser' % (account, len(nodes)))
+            else:
+                nodes = discover(account)
         except FetchError as exc:
             failures.append(str(exc))
             print('  FAILED %s' % exc)
@@ -354,8 +387,8 @@ def main():
                 continue
             cap = clean_caption(node['cap'])
             dept = classify(cap, account)
-            date = ''
-            if node['ts']:
+            date = node.get('date') or ''
+            if not date and node.get('ts'):
                 date = datetime.datetime.utcfromtimestamp(node['ts']).strftime('%Y-%m-%d')
             rec = {
                 'code': code,
