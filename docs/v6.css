@@ -1335,3 +1335,10 @@ html.lang-fade-swap .foot-brand,html.lang-fade-swap .owner-name{visibility:hidde
 html.lang-fade .brand [data-i18n],html.lang-fade .brand [data-i18n-html],
 html.lang-fade-swap .brand [data-i18n],html.lang-fade-swap .brand [data-i18n-html]{
   opacity:1!important;visibility:visible!important}
+
+/* ---------- v10.7 the type label for a piece with no caption ---------- */
+.tlabel{position:absolute;bottom:58px;inset-inline-start:10px;z-index:2;padding:4px 9px;border-radius:99px;
+  background:rgba(14,5,11,.66);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;
+  white-space:nowrap;pointer-events:none;backdrop-filter:blur(6px)}
+html[data-theme="light"] .tlabel{background:rgba(255,255,255,.9);color:#2a1020;
+  border:1px solid rgba(42,16,32,.14);backdrop-filter:none}
