@@ -169,12 +169,29 @@ function watchPh(node){ paintPh(node); }
 
   var lang = 'en';
   try { lang = localStorage.getItem('brillique-lang') || 'en'; } catch (e) {}
+  try {
+    var qm = /[?&]lang=(ar|en)\b/.exec(location.search);
+    if (qm) lang = qm[1];
+  } catch (e) {}
   if (lang !== 'ar') lang = 'en';
 
   function t(key) {
     var v = T[lang][key];
     return v === undefined ? (T.en[key] || key) : v;
   }
+  /* wrap Latin runs so a full stop or bracket never jumps to the wrong end of a
+     wrapped RTL line; punctuation stays outside the isolate */
+  function bdi(s) {
+    var latin = /[A-Za-z][A-Za-z0-9&.'\u2019\-]*/g;
+    var parts = String(s).split(/(<[^>]*>|&[A-Za-z]+;|&#\d+;)/);
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].charAt(0) === '<' || parts[i].charAt(0) === '&') continue;
+      parts[i] = parts[i].replace(latin, function (m) { return '<bdi dir="ltr">' + m + '</bdi>'; });
+    }
+    return parts.join('');
+  }
+  function th(key) { return bdi(t(key)); }
+
   function fmt(key, map) {
     var s = t(key);
     Object.keys(map).forEach(function (k) { s = s.replace('{' + k + '}', map[k]); });
@@ -185,9 +202,9 @@ function watchPh(node){ paintPh(node); }
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
     var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    for (var i = 0; i < nodes.length; i++) nodes[i].innerHTML = th(nodes[i].getAttribute('data-i18n'));
     var htmls = document.querySelectorAll('[data-i18n-html]');
-    for (var j = 0; j < htmls.length; j++) htmls[j].innerHTML = t(htmls[j].getAttribute('data-i18n-html'));
+    for (var j = 0; j < htmls.length; j++) htmls[j].innerHTML = bdi(t(htmls[j].getAttribute('data-i18n-html')));
     var lb = $('langLabel');
     if (lb) lb.textContent = t('lang.next');
     var skip = $('skip');
@@ -489,8 +506,8 @@ function watchPh(node){ paintPh(node); }
     }
     var note = $('shopNote');
     if (note) {
-      if (!current.length) { note.innerHTML = t('shop.none'); }
-      else { note.innerHTML = t('note.' + ({ all: 'all', clothes: 'clothes', makeup: 'makeup', accessories: 'acc', electronics: 'elec' }[dept] || 'all')) + ' <span class="muted">' + fmt('shop.showing', { a: shown, b: current.length }) + '</span>'; }
+      if (!current.length) { note.innerHTML = bdi(t('shop.none')); }
+      else { note.innerHTML = bdi(t('note.' + ({ all: 'all', clothes: 'clothes', makeup: 'makeup', accessories: 'acc', electronics: 'elec' }[dept] || 'all'))) + ' <span class="muted">' + fmt('shop.showing', { a: shown, b: current.length }) + '</span>'; }
     }
   }
 
