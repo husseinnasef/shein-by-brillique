@@ -1158,3 +1158,19 @@ html.js-reveal [data-reveal].in{opacity:1;transform:none}
 #intro .intro-petal.c{animation-delay:.15s}
 #skip{color:#2a1020;border-color:rgba(42,16,32,.16);background:#fff}
 #skip:hover{border-color:#c22268;color:#c22268}
+
+/* ---------- v9.8 rabbit identity: one mark, three sizes ---------- */
+:root{--bun-1:18px;--bun-2:16px;--bun-3:44px}
+.kicker::before,.eyebrow::before{content:"";display:block;flex:0 0 auto;width:var(--bun-1);height:var(--bun-1);
+  background:url(rabbit-mark.png) center/contain no-repeat}
+.badge{display:inline-flex;align-items:center;gap:5px}
+.badge::before{content:"";flex:0 0 auto;width:var(--bun-2);height:var(--bun-2);
+  background:url(rabbit-mark.png) center/contain no-repeat}
+.grid-msg{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:clamp(26px,7vw,52px) 0 clamp(22px,6vw,40px);text-align:center;color:var(--muted)}
+.grid-msg::before{content:"";width:var(--bun-3);height:var(--bun-3);
+  background:url(rabbit-mark.png) center/contain no-repeat}
+.grid-msg p{margin:0;font-size:13px;line-height:1.55;max-width:32ch}
+.grid-msg.load::before{animation:bunBreathe 1.5s var(--ease) infinite}
+@keyframes bunBreathe{0%,100%{opacity:.5;transform:translateY(0) scale(.98)}50%{opacity:1;transform:translateY(-3px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.grid-msg.load::before{animation:none;opacity:.9}}
