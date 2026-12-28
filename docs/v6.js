@@ -19,7 +19,7 @@ function watchPh(node){ paintPh(node); }
   var WA = 'https://wa.me/201558846108';
   var PIECES = (window.PIECES || []).slice();
 
-  var IG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.1" y="3.1" width="17.8" height="17.8" rx="5.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.9" r="1.45" class="fill"/></svg>';
+  var IG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ig"><path fill-rule="evenodd" d="M8.4 2.6h7.2a5.8 5.8 0 0 1 5.8 5.8v7.2a5.8 5.8 0 0 1-5.8 5.8H8.4a5.8 5.8 0 0 1-5.8-5.8V8.4a5.8 5.8 0 0 1 5.8-5.8Zm3.6 4.6a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.1a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4Zm5.4-3.3a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>';
   var WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.53 3.68 1.46 5.2L2 22l5.1-1.62a9.8 9.8 0 0 0 4.94 1.33h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm0 17.96c-1.5 0-2.96-.4-4.23-1.16l-.3-.18-3.02.96.96-2.94-.2-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.17 0 4.5-3.66 8.16-8.16 8.16zm4.5-6.1c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
 
   function el(tag, cls, html) {
@@ -294,6 +294,13 @@ function watchPh(node){ paintPh(node); }
   var themeBtn = $('themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', function () {
     var dark = root.getAttribute('data-theme') !== 'light';
+    var reduceTheme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceTheme) {
+      root.classList.add('theme-anim');
+      void root.offsetWidth;
+      clearTimeout(themeBtn._ta);
+      themeBtn._ta = setTimeout(function () { root.classList.remove('theme-anim'); }, 520);
+    }
     root.setAttribute('data-theme', dark ? 'light' : 'dark');
     try { localStorage.setItem('brillique-theme', dark ? 'light' : 'dark'); } catch (e) {}
     syncThemeLabel();
