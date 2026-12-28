@@ -1055,3 +1055,16 @@ html[data-lang="ar"] .aside,html[data-lang="ar"] .mode-sub,html[data-lang="ar"] 
 html[data-lang="ar"] .kicker,html[data-lang="ar"] .mono,html[data-lang="ar"] .count,
 html[data-lang="ar"] .eyebrow,html[data-lang="ar"] .terms-head{font-family:var(--font-ar-body)!important}
 html[data-lang="ar"] .owner-story em,html[data-lang="ar"] .term h3 em{font-style:normal}
+
+/* ---------- v8.2: grids follow the document direction, nothing rests under the WhatsApp button ---------- */
+html[data-lang="ar"] .depts,html[data-lang="ar"] .subdepts,html[data-lang="ar"] .modes,
+html[data-lang="ar"] .terms-grid,html[data-lang="ar"] .steps,html[data-lang="ar"] .contact-row,
+html[data-lang="ar"] .pledges{direction:rtl}
+.depts,.subdepts{margin-bottom:var(--sp-4)!important}
+#shop{padding-bottom:clamp(88px,12vw,140px)!important}
+section{padding-bottom:max(clamp(64px,8vw,120px),104px)}
+@media (max-width:560px){
+  .fab{width:46px;height:46px;inset-inline-end:10px;bottom:12px}
+  .fab svg{width:23px;height:23px}
+  section{padding-bottom:max(clamp(64px,8vw,120px),112px)}
+}
