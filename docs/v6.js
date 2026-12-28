@@ -282,14 +282,31 @@ function watchPh(node){ paintPh(node); }
     if (lb) lb.textContent = t('lang.next');
     var skip = $('skip');
     if (skip) skip.textContent = t('intro.skip');
-    paint();
+    paint(true);
   }
 
   var langBtn = $('langBtn');
   if (langBtn) langBtn.addEventListener('click', function () {
-    lang = lang === 'ar' ? 'en' : 'ar';
-    try { localStorage.setItem('brillique-lang', lang); } catch (e) {}
-    applyLang();
+    var reduceLang = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function swapLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem('brillique-lang', lang); } catch (e) {}
+      applyLang();
+    }
+    if (reduceLang) { swapLang(); return; }
+    /* the words leave, the language changes, the words come back in the new face */
+    var r = document.documentElement;
+    r.classList.add('lang-fade');
+    clearTimeout(langBtn._lf);
+    langBtn._lf = setTimeout(function () {
+      r.classList.add('lang-fade-swap');
+      swapLang();
+      clearTimeout(langBtn._lf2);
+      langBtn._lf2 = setTimeout(function () {
+        r.classList.remove('lang-fade-swap');
+        r.classList.remove('lang-fade');
+      }, 90);
+    }, 175);
   });
 
   /* ---------------- theme ---------------- */
@@ -599,6 +616,7 @@ function watchPh(node){ paintPh(node); }
     }
     if (p.pr) {
       var pr = el('span', 'price');
+      pr.setAttribute('data-v', p.pr);
       pr.textContent = t('price.tag') + ' ' + p.pr;
       c.appendChild(pr);
     }
@@ -672,10 +690,20 @@ function watchPh(node){ paintPh(node); }
     nodes.forEach(function (n, i) { n.style.setProperty('--i', i); n.classList.add('is-anim'); });
   }
 
-  function paint() {
+  function refreshCardWords() {
+    var cards = document.querySelectorAll('#grid .card');
+    for (var i = 0; i < cards.length; i++) {
+      var b = cards[i].querySelector('.badge');
+      if (b) b.textContent = t('badge.instant');
+      var pr = cards[i].querySelector('.price');
+      if (pr) pr.textContent = t('price.tag') + ' ' + pr.getAttribute('data-v');
+    }
+  }
+
+  function paint(keepGrid) {
     counts();
     current = filtered();
-    renderGrid(true);
+    if (keepGrid) refreshCardWords(); else renderGrid(true);
     var stripCount = $('stripCount');
     if (stripCount) {
       var inst = PIECES.filter(function (p) { return p.sec === 'acc'; }).length;
