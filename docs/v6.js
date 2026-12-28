@@ -88,7 +88,7 @@ function watchPh(node){ paintPh(node); }
       'owner.role': 'Owner, Brillique',
       'owner.story.t': 'Where the name came from',
       'owner.story.1': 'The shop began with accessories, and with two words that would not sit still: <em>Bright</em> and <em>Chic</em>.',
-      'owner.story.2': 'Take the first half of one, the last half of the other, and they lock together: <span class="spell">Bril<em>l</em>ique</span>. The L in the middle is not there to mean anything. It is there for the sound of it, the small turn that makes the word feel like a name instead of a description.',
+      'owner.story.2': 'Take the first half of one, the last half of the other, and they lock together: <bdi dir="ltr"><span class="spell">Bril<em>l</em>ique</span></bdi>. The L in the middle is not there to mean anything. It is there for the sound of it, the small turn that makes the word feel like a name instead of a description.',
       'owner.story.3': 'A bright, chic thing you can hold. That is still the whole idea, whether it arrives in a month or leaves with you today.',
       'owner.story.4': 'Later she found out the word already existed, printed on a medicine box. She had it first.',
       'foot.line': 'Clothes on order, accessories in hand.',
@@ -155,7 +155,7 @@ function watchPh(node){ paintPh(node); }
       'owner.role': 'صاحبة بريليك',
       'owner.story.t': 'الاسم جاي منين',
       'owner.story.1': 'المتجر بدأ بالإكسسوارز، وبكلمتين مش عارفين يقعدوا في مكانهم: <em>Bright</em> و <em>Chic</em>.',
-      'owner.story.2': 'خدي أول نص من واحدة، وآخر نص من التانية، وهتلاقيهم قفلوا على بعض: <span class="spell">Bril<em>l</em>ique</span>. الـ L اللي في النص مش معناها حاجة. هي بس عشان نغمة الكلمة، اللفة الصغيرة اللي بتخلي الكلمة اسم، مش وصف.',
+      'owner.story.2': 'خدي أول نص من واحدة، وآخر نص من التانية، وهتلاقيهم قفلوا على بعض: <bdi dir="ltr"><span class="spell">Bril<em>l</em>ique</span></bdi>. الـ L اللي في النص مش معناها حاجة. هي بس عشان نغمة الكلمة، اللفة الصغيرة اللي بتخلي الكلمة اسم، مش وصف.',
       'owner.story.3': 'حاجة bright و chic تقدري تمسكيها في إيدك. ودي الفكرة كلها، سواء وصلتك في شهر أو خرجت معاكي النهاردة.',
       'owner.story.4': 'بعدين عرفت إن الكلمة موجودة أصلا، مطبوعة على علبة دوا. هي اللي سبقت.',
       'foot.line': 'هدوم بالأوردر، وإكسسوارز في إيدك.',
@@ -182,6 +182,7 @@ function watchPh(node){ paintPh(node); }
   /* wrap Latin runs so a full stop or bracket never jumps to the wrong end of a
      wrapped RTL line; punctuation stays outside the isolate */
   function bdi(s) {
+    if (String(s).indexOf('<bdi') !== -1) return String(s);
     var latin = /[A-Za-z][A-Za-z0-9&.'\u2019\-]*/g;
     var parts = String(s).split(/(<[^>]*>|&[A-Za-z]+;|&#\d+;)/);
     for (var i = 0; i < parts.length; i++) {
