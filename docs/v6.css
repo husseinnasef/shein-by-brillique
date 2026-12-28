@@ -1073,3 +1073,19 @@ section{padding-bottom:max(clamp(64px,8vw,120px),104px)}
 .fab{transition:transform .35s var(--ease),opacity .3s,box-shadow .3s}
 .fab--off{opacity:0!important;transform:translateY(14px) scale(.86)!important;pointer-events:none!important}
 @media (max-width:560px){.depts,.subdepts{margin-bottom:64px!important}}
+
+/* v8.4: on phones the order button becomes a bar with its own space */
+.fab-label{display:none}
+@media (max-width:560px){
+  .fab{left:0!important;right:0!important;inset-inline:0!important;bottom:0!important;
+    width:auto!important;height:58px;border-radius:0!important;display:flex!important;
+    align-items:center;justify-content:center;gap:10px;
+    background:var(--solid)!important;color:var(--solid-fg)!important;
+    box-shadow:0 -10px 30px rgba(10,2,8,.28)!important}
+  .fab svg{width:22px;height:22px;position:static!important}
+  .fab::after{display:none!important}
+  .fab-label{display:inline!important;font-weight:700;font-size:14px;letter-spacing:.01em}
+  .fab--off{opacity:1!important;transform:none!important;pointer-events:auto!important}
+  body{padding-bottom:58px}
+  .fab{transform:none!important}
+}
