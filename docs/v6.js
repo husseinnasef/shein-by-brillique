@@ -703,7 +703,8 @@ function watchPh(node){ paintPh(node); }
   function paint(keepGrid) {
     counts();
     current = filtered();
-    if (keepGrid) refreshCardWords(); else renderGrid(true);
+    if (keepGrid && document.querySelectorAll('#grid .card').length) refreshCardWords();
+    else renderGrid(true);
     var stripCount = $('stripCount');
     if (stripCount) {
       var inst = PIECES.filter(function (p) { return p.sec === 'acc'; }).length;
