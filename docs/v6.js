@@ -634,6 +634,23 @@ function watchPh(node){ paintPh(node); }
     });
   }
 
+  /* the shelf header and the first cards move when the shelf changes */
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function shelfMotion() {
+    if (reduceMotion && reduceMotion.matches) return;
+    var nodes = [];
+    document.querySelectorAll('.depts .chip').forEach(function (n) { nodes.push(n); });
+    var sd = $('subDepts');
+    if (sd && !sd.hidden) { sd.querySelectorAll('.chip').forEach(function (n) { nodes.push(n); }); }
+    var note = $('shopNote');
+    if (note) nodes.push(note);
+    var cards = document.querySelectorAll('#grid .card');
+    for (var c = 0; c < cards.length && c < 12; c++) nodes.push(cards[c]);
+    nodes.forEach(function (n) { n.classList.remove('is-anim'); });
+    void document.body.offsetWidth;
+    nodes.forEach(function (n, i) { n.style.setProperty('--i', i); n.classList.add('is-anim'); });
+  }
+
   function paint() {
     counts();
     current = filtered();
@@ -657,6 +674,7 @@ function watchPh(node){ paintPh(node); }
     var sd = $('subDepts');
     if (sd) sd.hidden = dept !== 'electronics';
     writeShelf();
+    shelfMotion();
   }
 
   /* the shelf lives in the URL, so a shared link opens on the same shelf and Back works */
