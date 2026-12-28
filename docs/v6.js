@@ -702,7 +702,7 @@ function watchPh(node){ paintPh(node); }
       var els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2) || [];
       var over = els.some(function (e) {
         if (e === fab || fab.contains(e)) return false;
-        return e.matches && e.matches(risky);
+        return !!(e.closest && e.closest(risky));
       });
       if (over !== off) { off = over; fab.classList.toggle('fab--off', off); }
     }
