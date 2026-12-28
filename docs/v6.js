@@ -313,6 +313,11 @@ function watchPh(node){ paintPh(node); }
       clearTimeout(themeBtn._ta);
       themeBtn._ta = setTimeout(function () { root.classList.remove('theme-anim'); }, 520);
     }
+    if (!reduceTheme) {
+      root.classList.add('theming');
+      clearTimeout(themeBtn._th);
+      themeBtn._th = setTimeout(function () { root.classList.remove('theming'); }, 480);
+    }
     root.setAttribute('data-theme', dark ? 'light' : 'dark');
     try { localStorage.setItem('brillique-theme', dark ? 'light' : 'dark'); } catch (e) {}
     syncThemeLabel();
@@ -390,6 +395,15 @@ function watchPh(node){ paintPh(node); }
   onScroll();
 
   /* ---------------- reveal ---------------- */
+  /* nothing may stay invisible: after the first paint every block is revealed
+     whether or not its observer fired, and again on any late layout change */
+  function revealSafety() {
+    setTimeout(revealAll, 1400);
+    setTimeout(revealAll, 3200);
+    window.addEventListener('load', function () { setTimeout(revealAll, 800); });
+    window.addEventListener('resize', function () { setTimeout(revealAll, 400); });
+  }
+
   function reveal() {
     var nodes = document.querySelectorAll('[data-reveal]');
     function show(el) { if (el && !el.classList.contains('in')) el.classList.add('in'); }
@@ -818,6 +832,7 @@ function watchPh(node){ paintPh(node); }
   petals();
   reveal();
   strip();
+  revealSafety();
   readShelf();
   wireShop();
   gate();
