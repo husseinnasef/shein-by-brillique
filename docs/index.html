@@ -1,13 +1,285 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brillique</title>
-<link rel="canonical" href="https://brillique.crabdance.com/dist.html">
-<meta http-equiv="refresh" content="0; url=dist.html">
-<script>location.replace('dist.html' + location.hash);</script>
-<style>html,body{margin:0;height:100%;background:#120710;color:#f3c6dd;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center}a{color:#ff7ab6}</style>
+<title>Brillique — clothes on order, accessories in hand</title>
+<meta name="description" content="Brillique: the pink shop. Accessories in hand today, SHEIN and SHEGLAM pieces on order, delivered all over Egypt.">
+<link rel="icon" href="rabbit-favicon.png">
+<link rel="preload" as="image" href="rabbit-crisp.png">
+<link rel="stylesheet" href="v5.css">
 </head>
-<body><p><a href="dist.html">Brillique</a></p></body>
+<body>
+
+<div class="intro" id="intro">
+  <div class="intro-in">
+    <div class="intro-halo"></div>
+    <img class="intro-rabbit" src="rabbit-crisp.png" alt="" width="176" height="176">
+    <span class="intro-petal a"></span>
+    <span class="intro-petal b"></span>
+    <span class="intro-petal c"></span>
+    <p class="intro-word" data-i18n="brand">Brillique</p>
+    <p class="intro-sub" data-i18n="brand.tag">clothes on order · accessories in hand</p>
+  </div>
+</div>
+
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Brillique home">
+    <span class="brand-mark"><img src="rabbit-crisp.png" alt="" width="52" height="52"></span>
+    <span class="brand-text">
+      <span class="brand-name" data-i18n="brand">Brillique</span>
+      <span class="brand-tag" data-i18n="brand.tag">clothes on order · accessories in hand</span>
+    </span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#gate" data-i18n="nav.how">How it works</a>
+    <a href="#shop" data-shop-tab="all" data-i18n="nav.shop">The shop</a>
+    <a href="#shop" data-shop-tab="instant" data-i18n="nav.instant">In hand today</a>
+    <a href="#shop" data-shop-dept="electronics" data-i18n="nav.elec">Electronics</a>
+    <a href="#owner" data-i18n="nav.owner">The owner</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Change language" title="English / عربي"><span id="langLabel">ع</span></button>
+    <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode" title="Light or dark">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></g></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></svg>
+    </button>
+    <a class="wa-btn" id="navWa" href="https://wa.me/201558846108" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+      <span class="wa-ring"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.53 3.68 1.46 5.2L2 22l5.1-1.62a9.8 9.8 0 0 0 4.94 1.33h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm0 17.96c-1.5 0-2.96-.4-4.23-1.16l-.3-.18-3.02.96.96-2.94-.2-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.17 0 4.5-3.66 8.16-8.16 8.16zm4.5-6.1c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+      <span class="wa-label" data-i18n="wa.short">Order</span>
+    </a>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="progress"><i id="progressBar"></i></div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mmenu-scrim" data-close></div>
+  <div class="mmenu-panel" tabindex="-1" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mmenu-top">
+      <span class="mono">Brillique</span>
+      <button class="mmenu-x" type="button" aria-label="Close menu" data-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav class="mmenu-links" aria-label="Menu">
+      <a href="#gate" data-i18n="nav.how">How it works</a>
+      <a href="#shop" data-shop-tab="all" data-i18n="nav.shop">The shop</a>
+      <a href="#shop" data-shop-tab="instant" data-i18n="nav.instant">In hand today</a>
+      <a href="#shop" data-shop-dept="electronics" data-i18n="nav.elec">Electronics</a>
+      <a href="#owner" data-i18n="nav.owner">The owner</a>
+    </nav>
+    <a class="mmenu-wa" href="https://wa.me/201558846108" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.53 3.68 1.46 5.2L2 22l5.1-1.62a9.8 9.8 0 0 0 4.94 1.33h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm0 17.96c-1.5 0-2.96-.4-4.23-1.16l-.3-.18-3.02.96.96-2.94-.2-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.17 0 4.5-3.66 8.16-8.16 8.16zm4.5-6.1c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+      <span data-i18n="wa.order">Order on WhatsApp</span>
+    </a>
+  </div>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="rule"></span><span data-i18n="hero.eyebrow">Two shelves, one shop</span></p>
+      <h1 class="hero-title" data-i18n="brand">Brillique</h1>
+      <p class="hero-sub" data-i18n="hero.sub">the pink shop</p>
+      <p class="lede" data-i18n="hero.lede">Clothes that arrive in a month. Accessories you can hold today. You send the cart, we bring it home.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#shop" data-shop-tab="order" data-i18n="hero.cta1">Start an order</a>
+        <a class="btn btn-ghost" href="#shop" data-shop-tab="instant" data-i18n="hero.cta2">Take something today</a>
+      </div>
+      <div class="terms" data-reveal>
+        <p class="terms-head"><span class="rule"></span><span data-i18n="terms.head">The three rules</span></p>
+        <ul class="terms-grid">
+          <li class="term" data-n="01">
+            <span class="term-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/></svg></span>
+            <h3 data-i18n="term.1t">Delivery in 30 to 35 days</h3>
+            <p data-i18n="term.1p">Everything on order is placed with SHEIN or SHEGLAM and reaches you in 30 to 35 days.</p>
+          </li>
+          <li class="term" data-n="02">
+            <span class="term-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9.4h14.8l-1.1 8.1a2.4 2.4 0 0 1-2.4 2.1H8.1a2.4 2.4 0 0 1-2.4-2.1z"/><path d="M8.6 9.4V7.2a3.4 3.4 0 0 1 6.8 0v2.2"/><path d="M9.8 13.4l4.4 3M14.2 13.4l-4.4 3"/></svg></span>
+            <h3 data-i18n="term.2t">No exchange, no refund</h3>
+            <p data-i18n="term.2p">Once a piece is ordered it is yours. Ask about size, colour and fit before it goes in.</p>
+          </li>
+          <li class="term" data-n="03">
+            <span class="term-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11.6c0 4.1-3.8 7.4-8.4 7.4a9.6 9.6 0 0 1-2.8-.4L4.6 20l1.2-3.6a7 7 0 0 1-2.2-4.8c0-4.1 3.8-7.4 8.4-7.4s8.4 3.3 8.4 7.4z"/><path d="M9.4 11.2h.01M12 11.2h.01M14.6 11.2h.01"/></svg></span>
+            <h3 data-i18n="term.3t">Ask me anything, anytime</h3>
+            <p data-i18n="term.3p">Sizes, colours, whether something suits you. Message the shop on WhatsApp and you get an answer.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="instant-strip" id="instantStrip">
+    <div class="wrap strip-in">
+      <div class="strip-head" data-reveal>
+        <p class="kicker"><span class="rule"></span><span data-i18n="strip.kicker">In hand right now</span></p>
+        <h2 class="strip-title" data-i18n="strip.title">You do not have to wait a month for everything.</h2>
+        <p class="strip-lede" data-i18n="strip.lede">These are already here, in the shop. Pick one today and it leaves with you today.</p>
+      </div>
+      <div class="strip-rail" id="stripRail" data-reveal></div>
+      <div class="strip-foot" data-reveal>
+        <a class="btn btn-solid" href="#shop" data-shop-tab="instant" data-i18n="strip.cta">See everything in hand</a>
+        <span class="strip-count" id="stripCount"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <span data-i18n="band.1">Order anything</span><i></i><span data-i18n="band.2">Your cart, your choice</span><i></i><span data-i18n="band.3">We handle the rest</span><i></i>
+      <span data-i18n="band.1">Order anything</span><i></i><span data-i18n="band.2">Your cart, your choice</span><i></i><span data-i18n="band.3">We handle the rest</span><i></i>
+    </div>
+  </div>
+
+  <section id="gate">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker"><span class="rule"></span><span data-i18n="how.kicker">01 — How it works</span></p>
+        <h2 class="display" data-i18n-html="how.title">Order anything<br>you want.</h2>
+        <p class="sec-lede" data-i18n="how.lede">The catalogue here is only a taste. If you find something else on SHEIN or SHEGLAM, that works too. The shop is not limited to what is posted.</p>
+      </div>
+      <ol class="steps" data-reveal>
+        <li><span class="num">1</span><div><h3 data-i18n="step.1t">Open SHEIN or SHEGLAM</h3><p data-i18n="step.1p">Pick whichever store has what you want. Both ship to Egypt.</p></div></li>
+        <li><span class="num">2</span><div><h3 data-i18n="step.2t">Fill your cart</h3><p data-i18n="step.2p">Anything you like, in your size. Nothing is off limits.</p></div></li>
+        <li><span class="num">3</span><div><h3 data-i18n="step.3t">Copy the cart</h3><p data-i18n="step.3p">Copy the cart link, or screenshot the cart. Whichever is easier.</p></div></li>
+        <li><span class="num">4</span><div><h3 data-i18n="step.4t">Send it on WhatsApp</h3><p data-i18n="step.4p">We confirm the price, order it, and it reaches you in 30 to 35 days.</p></div></li>
+      </ol>
+      <div class="ask" data-reveal>
+        <div class="ask-ic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 2.6 1.3 4.9 3.4 6.4l-.8 3.1 3.3-1.6c.9.2 1.9.4 2.9.4 4.9 0 8.8-3.6 8.8-8.1S16.9 3.2 12 3.2z"/><path d="M9.2 10.4c.6-.5 1.6-.6 2.2 0M14.8 10.4c-.6-.5-1.6-.6-2.2 0"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="ask.t">Or just ask</h3>
+          <p data-i18n="ask.p">Not sure about a size, a colour, or whether a piece suits you? Ask me. You can message me on WhatsApp, from this site, from the Instagram pages, or in the Facebook group. Ask about anything at all, even if you have not decided yet.</p>
+        </div>
+      </div>
+      <div class="gate" data-reveal>
+        <div class="gate-doors">
+          <a class="door" href="https://www.shein.com/eg" target="_blank" rel="noopener"><span>SHEIN Egypt</span><em>shein.com/eg</em></a>
+          <a class="door" href="https://www.sheglam.com" target="_blank" rel="noopener"><span>SHEGLAM</span><em>sheglam.com</em></a>
+        </div>
+        <button class="btn btn-solid gate-btn" id="gateBtn" type="button" aria-expanded="false" aria-controls="gateDoors" data-i18n="gate.btn">I have my cart</button>
+        <p class="gate-note" data-i18n="gate.note">Then pick the store you ordered from.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker"><span class="rule"></span><span data-i18n="shop.kicker">02 — The shop</span></p>
+        <h2 class="display" data-i18n="shop.title">Everything, sorted.</h2>
+        <p class="sec-lede" data-i18n="shop.lede">Two ways to buy: pieces already here that leave with you today, and pieces ordered from SHEIN or SHEGLAM that arrive in a month. Inside each, the shelves are split by what the thing actually is.</p>
+      </div>
+
+      <div class="modes" data-reveal role="tablist" aria-label="How to buy">
+        <button class="mode is-on" type="button" data-mode="all" role="tab" aria-selected="true">
+          <span class="mode-name" data-i18n="mode.all">Everything</span>
+          <span class="mode-sub" data-i18n="mode.all.sub">Both shelves together</span>
+          <span class="mode-n" data-count="all"></span>
+        </button>
+        <button class="mode" type="button" data-mode="instant" role="tab" aria-selected="false">
+          <span class="mode-name" data-i18n="mode.instant">In hand today</span>
+          <span class="mode-sub" data-i18n="mode.instant.sub">Leaves with you the same day</span>
+          <span class="mode-n" data-count="instant"></span>
+        </button>
+        <button class="mode" type="button" data-mode="order" role="tab" aria-selected="false">
+          <span class="mode-name" data-i18n="mode.order">By order</span>
+          <span class="mode-sub" data-i18n="mode.order.sub">30 to 35 days from SHEIN or SHEGLAM</span>
+          <span class="mode-n" data-count="order"></span>
+        </button>
+      </div>
+
+      <div class="depts" data-reveal role="tablist" aria-label="Departments">
+        <button class="chip is-on" type="button" data-dept="all"><span data-i18n="dept.all">All</span><b data-count-dept="all"></b></button>
+        <button class="chip" type="button" data-dept="clothes"><span data-i18n="dept.clothes">Clothes</span><b data-count-dept="clothes"></b></button>
+        <button class="chip" type="button" data-dept="makeup"><span data-i18n="dept.makeup">Makeup</span><b data-count-dept="makeup"></b></button>
+        <button class="chip" type="button" data-dept="accessories"><span data-i18n="dept.acc">Accessories</span><b data-count-dept="accessories"></b></button>
+        <button class="chip" type="button" data-dept="electronics"><span data-i18n="dept.elec">Electronics</span><b data-count-dept="electronics"></b></button>
+      </div>
+
+      <div class="subdepts" id="subDepts" data-reveal hidden>
+        <button class="chip chip-sm is-on" type="button" data-sub="all" data-i18n="sub.all">All electronics</button>
+        <button class="chip chip-sm" type="button" data-sub="cameras" data-i18n="sub.cam">Cameras</button>
+        <button class="chip chip-sm" type="button" data-sub="electronics" data-i18n="sub.other">Other electronics</button>
+      </div>
+
+      <p class="shop-note" id="shopNote" data-reveal></p>
+      <div class="grid" id="grid" data-reveal></div>
+      <div class="more-row"><button class="btn btn-ghost more" id="moreBtn" type="button" data-i18n="shop.more">Show more</button></div>
+    </div>
+  </section>
+
+  <section id="owner" class="alt">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker"><span class="rule"></span><span data-i18n="owner.kicker">03 — The owner</span></p>
+        <h2 class="display owner-title">Manar Juma'a Qenawy</h2>
+      </div>
+      <div class="owner-grid">
+        <div class="owner-story" data-reveal>
+          <h3 class="story-title" data-i18n="owner.story.t">Where the name came from</h3>
+          <p data-i18n-html="owner.story.1">The shop began with accessories, and with two words that would not sit still: <em>Bright</em> and <em>Chic</em>.</p>
+          <p data-i18n-html="owner.story.2">Take the first half of one, the last half of the other, and they lock together: <span class="spell">Bril<em>l</em>ique</span>. The L in the middle is not there to mean anything. It is there for the sound of it, the small turn that makes the word feel like a name instead of a description.</p>
+          <p data-i18n="owner.story.3">A bright, chic thing you can hold. That is still the whole idea, whether it arrives in a month or leaves with you today.</p>
+          <p class="aside" data-i18n="owner.story.4">Later she found out the word already existed, printed on a medicine box. She had it first.</p>
+        </div>
+        <div class="owner-card" data-reveal>
+          <div class="owner-photo"><img src="assets/brand/owner.jpg" alt="Manar Juma'a Qenawy"></div>
+          <p class="owner-name">Manar Juma'a Qenawy</p>
+          <p class="owner-role" data-i18n="owner.role">Owner, Brillique</p>
+          <div class="socials">
+            <a href="https://wa.me/201558846108" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.53 3.68 1.46 5.2L2 22l5.1-1.62a9.8 9.8 0 0 0 4.94 1.33h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm0 17.96c-1.5 0-2.96-.4-4.23-1.16l-.3-.18-3.02.96.96-2.94-.2-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.17 0 4.5-3.66 8.16-8.16 8.16zm4.5-6.1c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/brillique9" target="_blank" rel="noopener" aria-label="Instagram, accessories">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.1" class="fill"/></svg>
+            </a>
+            <a href="https://www.instagram.com/shein_by_brillique" target="_blank" rel="noopener" aria-label="Instagram, SHEIN and SHEGLAM">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.1" class="fill"/></svg>
+            </a>
+            <a href="https://www.facebook.com/share/g/1CRHrqt93Q/" target="_blank" rel="noopener" aria-label="Facebook group">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 8.4h2.2V5.3h-2.5c-2.3 0-3.7 1.4-3.7 3.7v1.6H8.2v3.1h2.4V21h3.2v-7.3h2.4l.4-3.1h-2.8V9.4c0-.7.3-1 1-1z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@brillique1" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.9 3.3c.3 1.9 1.5 3.2 3.4 3.4v2.6c-1.3.1-2.5-.3-3.6-1v5.9c0 3-2.1 5.4-5 5.4-2.7 0-4.9-2-4.9-4.7 0-2.8 2.3-4.9 5.2-4.6v2.7c-.4-.1-.8-.2-1.2-.1-1.2.1-2 1-1.9 2.2.1 1.1 1 1.9 2.1 1.8 1.2 0 2-1 2-2.2V3.3h3.9z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/manar_jumaa_" target="_blank" rel="noopener" aria-label="Manar on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M4.9 20.2c0-3.5 3.2-5.6 7.1-5.6s7.1 2.1 7.1 5.6"/></svg>
+            </a>
+            <a href="https://www.facebook.com/Manar173" target="_blank" rel="noopener" aria-label="Manar on Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 8.4h2.2V5.3h-2.5c-2.3 0-3.7 1.4-3.7 3.7v1.6H8.2v3.1h2.4V21h3.2v-7.3h2.4l.4-3.1h-2.8V9.4c0-.7.3-1 1-1z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand" data-i18n="brand">Brillique</p>
+    <p class="foot-line" data-i18n="foot.line">Clothes on order, accessories in hand.</p>
+    <div class="socials small">
+      <a href="https://wa.me/201558846108" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.53 3.68 1.46 5.2L2 22l5.1-1.62a9.8 9.8 0 0 0 4.94 1.33h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm0 17.96c-1.5 0-2.96-.4-4.23-1.16l-.3-.18-3.02.96.96-2.94-.2-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.17 0 4.5-3.66 8.16-8.16 8.16zm4.5-6.1c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></a>
+      <a href="https://www.instagram.com/brillique9" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.1" class="fill"/></svg></a>
+      <a href="https://www.facebook.com/share/g/1CRHrqt93Q/" target="_blank" rel="noopener" aria-label="Facebook group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 8.4h2.2V5.3h-2.5c-2.3 0-3.7 1.4-3.7 3.7v1.6H8.2v3.1h2.4V21h3.2v-7.3h2.4l.4-3.1h-2.8V9.4c0-.7.3-1 1-1z"/></svg></a>
+      <a href="https://www.tiktok.com/@brillique1" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.9 3.3c.3 1.9 1.5 3.2 3.4 3.4v2.6c-1.3.1-2.5-.3-3.6-1v5.9c0 3-2.1 5.4-5 5.4-2.7 0-4.9-2-4.9-4.7 0-2.8 2.3-4.9 5.2-4.6v2.7c-.4-.1-.8-.2-1.2-.1-1.2.1-2 1-1.9 2.2.1 1.1 1 1.9 2.1 1.8 1.2 0 2-1 2-2.2V3.3h3.9z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="data5.js"></script>
+<script src="v5.js"></script>
+</body>
 </html>
