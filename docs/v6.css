@@ -550,13 +550,13 @@ html[data-lang="ar"] .mode-sub,
 html[data-lang="ar"] .strip-title,
 html[data-lang="ar"] .foot-line,
 html[data-lang="ar"] .nav-links a,
-html[data-lang="ar"] .mmenu-links a{direction:rtl;text-align:right;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;letter-spacing:0}
+html[data-lang="ar"] .mmenu-links a{direction:rtl;text-align:right;font-family:var(--font-ar-display);letter-spacing:0}
 html[data-lang="ar"] .hero-sub,
 html[data-lang="ar"] .eyebrow,
-html[data-lang="ar"] .kicker{direction:rtl;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;letter-spacing:0}
-html[data-lang="ar"] .display{direction:rtl;text-align:right;letter-spacing:0;font-style:normal;font-family:"SF Arabic","Geeza Pro","Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;line-height:1.16;font-weight:800}
+html[data-lang="ar"] .kicker{direction:rtl;font-family:var(--font-ar-display);letter-spacing:0}
+html[data-lang="ar"] .display{direction:rtl;text-align:right;letter-spacing:0;font-style:normal;font-family:var(--font-ar-display);line-height:1.16;font-weight:800}
 html[data-lang="ar"] .steps h3{font-weight:700}
-html[data-lang="ar"] .chip{font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif}
+html[data-lang="ar"] .chip{font-family:var(--font-ar-display)}
 html[data-lang="ar"] .mode{text-align:right}
 html[data-lang="ar"] .mode-name{padding-inline-end:0;padding-inline-start:38px}
 
@@ -573,7 +573,7 @@ html[data-lang="ar"] .mode-name{padding-inline-end:0;padding-inline-start:38px}
    ========================================================= */
 :root{
   --font-ar-display:'Baloo Bhaijaan 2','Cairo',Tahoma,sans-serif;
-  --font-ar-body:'Cairo','Segoe UI',Tahoma,sans-serif;
+  --font-ar-body:'Baloo Bhaijaan 2','Tajawal',Tahoma,sans-serif;
   --nav-h:80px;
 }
 
@@ -750,7 +750,7 @@ html[data-theme="light"] .term{box-shadow:0 18px 40px rgba(160,60,110,.12)}
    ========================================================= */
 :root{
   --font-ar-display:'Lemonada Ar','Baloo Bhaijaan 2',Tahoma,sans-serif;
-  --font-ar-body:'Tajawal','Cairo',Tahoma,sans-serif;
+  --font-ar-body:'Baloo Bhaijaan 2','Tajawal',Tahoma,sans-serif;
 }
 html,body{max-width:100%;overflow-x:clip}
 img,svg{max-width:100%}
