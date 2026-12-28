@@ -1284,3 +1284,28 @@ html.theming body,html.theming body *{transition:background-color .42s ease,colo
   .mode,.term,.step,.chip,.chip-sm,.contact-row a,.card-act,.btn,.door{transition:none!important}
   html.theming body,html.theming body *{transition:none!important}
 }
+
+/* ---------- v10.5 the cards inside a block stagger too ---------- */
+[data-reveal].in > .terms-grid > *,
+[data-reveal].in > .steps > *,
+[data-reveal].in > .modes > *,
+[data-reveal].in > .contact-row > *,
+[data-reveal].in > .pledges > *,
+[data-reveal].in > .owner-story > *{animation:childIn .62s cubic-bezier(.2,.85,.25,1) both}
+[data-reveal].in > .terms-grid > *:nth-child(1),[data-reveal].in > .steps > *:nth-child(1),
+[data-reveal].in > .modes > *:nth-child(1),[data-reveal].in > .contact-row > *:nth-child(1),
+[data-reveal].in > .owner-story > *:nth-child(1){animation-delay:.06s}
+[data-reveal].in > .terms-grid > *:nth-child(2),[data-reveal].in > .steps > *:nth-child(2),
+[data-reveal].in > .modes > *:nth-child(2),[data-reveal].in > .contact-row > *:nth-child(2),
+[data-reveal].in > .owner-story > *:nth-child(2){animation-delay:.15s}
+[data-reveal].in > .terms-grid > *:nth-child(3),[data-reveal].in > .steps > *:nth-child(3),
+[data-reveal].in > .modes > *:nth-child(3),[data-reveal].in > .contact-row > *:nth-child(3),
+[data-reveal].in > .owner-story > *:nth-child(3){animation-delay:.24s}
+[data-reveal].in > .terms-grid > *:nth-child(n+4),[data-reveal].in > .steps > *:nth-child(n+4),
+[data-reveal].in > .contact-row > *:nth-child(n+4),
+[data-reveal].in > .owner-story > *:nth-child(n+4){animation-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal].in > .terms-grid > *,[data-reveal].in > .steps > *,[data-reveal].in > .modes > *,
+  [data-reveal].in > .contact-row > *,[data-reveal].in > .pledges > *,
+  [data-reveal].in > .owner-story > *{animation:none!important}
+}
