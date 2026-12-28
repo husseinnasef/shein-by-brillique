@@ -37,6 +37,25 @@ daily job can alert on it instead of silently skipping a day.
 
 Price lines and hashtags are stripped from the stored text; the shop never shows a price.
 
+## When Instagram refuses the machine
+
+A plain fetch from a server address is often refused: the profile API answers 429, the
+HTML route returns nothing, and headless Chrome gets a login wall. The same profile opens
+fine in a normal browser, logged out, so let that browser do the reading and this script
+do the rest.
+
+1. Open `instagram.com/<account>/` in a normal browser, logged out, and scroll the grid.
+2. Collect one record per post you can see: `code`, `date` (the date in the image alt
+   text, `YYYY-MM-DD`), and `cap` and `img` when you have them. Save it as `nodes.json`:
+   `{"shein_by_brillique": [...], "brillique9": [...]}`.
+3. Run `python3 sync_instagram.py --nodes-file nodes.json`.
+
+Everything after that is identical: the same dedupe, the same department rules, the same
+two files written in order, the same exit codes. A logged-out grid shows only the newest
+posts, which is what a sync needs. A new post arrives with whatever caption you supplied;
+with none, its department falls back to the account rule and the piece sits on the shelf
+without a title, like the other caption-less posts.
+
 ## After a sync
 
 Commit what changed:
