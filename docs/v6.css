@@ -1041,3 +1041,17 @@ html .mode-name,html .steps h3,html .ask h3,html .term h3{font-weight:700!import
   .chip,.chip-sm{font-size:12px!important}
   .contact-row{gap:var(--sp-1)!important}
 }
+
+/* ---------- v8.1: body copy and labels speak in the body face ---------- */
+html .lede,html .sec-lede,html .strip-lede,html .shop-block-lede,html .owner-story p,html .pledges span,
+html .note,html .shop-note,html .steps p,html .ask p,html .term p,html .strip-count,html .gate-note,
+html .foot-line,html .owner-role,html .aside,html .mode-sub,html .contact-row a{font-family:var(--font-body)!important}
+html[data-lang="ar"] .lede,html[data-lang="ar"] .sec-lede,html[data-lang="ar"] .strip-lede,
+html[data-lang="ar"] .shop-block-lede,html[data-lang="ar"] .owner-story p,html[data-lang="ar"] .pledges span,
+html[data-lang="ar"] .note,html[data-lang="ar"] .shop-note,html[data-lang="ar"] .steps p,
+html[data-lang="ar"] .ask p,html[data-lang="ar"] .term p,html[data-lang="ar"] .strip-count,
+html[data-lang="ar"] .gate-note,html[data-lang="ar"] .foot-line,html[data-lang="ar"] .owner-role,
+html[data-lang="ar"] .aside,html[data-lang="ar"] .mode-sub,html[data-lang="ar"] .contact-row a,
+html[data-lang="ar"] .kicker,html[data-lang="ar"] .mono,html[data-lang="ar"] .count,
+html[data-lang="ar"] .eyebrow,html[data-lang="ar"] .terms-head{font-family:var(--font-ar-body)!important}
+html[data-lang="ar"] .owner-story em,html[data-lang="ar"] .term h3 em{font-style:normal}
