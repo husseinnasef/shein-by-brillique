@@ -1178,3 +1178,6 @@ html.js-reveal [data-reveal].in{opacity:1;transform:none}
 /* ---------- v9.9 chips: a multi-word label must never justify across the chip ---------- */
 .chip,.chip-sm{justify-content:flex-start!important;column-gap:6px;row-gap:0}
 .chip b,.chip-sm b{margin-inline-start:auto}
+
+/* v9.9b the sub-chip row is hidden unless Electronics is the shelf */
+.subdepts[hidden]{display:none!important}
