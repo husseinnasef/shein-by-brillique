@@ -1,31 +1,16 @@
 (function () {
-/* sprite loader: each card pulls its chunk only when it nears the viewport */
-function watchPh(node){ if (phIO) phIO.observe(node); else paintPh(node); }
+/* sprite loader: cards paint their chunk as soon as they are created */
 function paintPh(node){
-  if (node.classList.contains('on') || node.dataset.done) return;
-  node.dataset.done = '1';
+  if (!node || node.dataset.painted) return;
+  node.dataset.painted = '1';
   var c = +node.getAttribute('data-c'), t = +node.getAttribute('data-t');
   var S = window.SPRITE || {cols:6,rows:8};
   var col = t % S.cols, row = (t / S.cols) | 0;
   node.style.backgroundPosition = (col/(S.cols-1)*100).toFixed(3) + '% ' + (row/(S.rows-1)*100).toFixed(3) + '%';
-  var url = 'c' + c + '.webp';
-  var hit = spriteCache[c];
-  if (hit === 2) { node.style.backgroundImage = 'url(' + url + ')'; node.classList.add('on'); return; }
-  if (!hit) {
-    spriteCache[c] = 1;
-    var im = new Image();
-    im.onload = function () {
-      spriteCache[c] = 2;
-      var list = document.querySelectorAll('.ph[data-c="' + c + '"]');
-      for (var i = 0; i < list.length; i++) { if (!list[i].classList.contains('on')) { list[i].style.backgroundImage = 'url(' + url + ')'; list[i].classList.add('on'); } }
-    };
-    im.src = url;
-  }
+  node.style.backgroundImage = "url('c" + c + ".webp')";
+  node.classList.add('on');
 }
-var spriteCache = {};
-var phIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
-  for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { phIO.unobserve(entries[i].target); paintPh(entries[i].target); }
-}, { rootMargin: '700px 0px' }) : null;
+function watchPh(node){ paintPh(node); }
 
 
   'use strict';
@@ -621,4 +606,3 @@ var phIO = ('IntersectionObserver' in window) ? new IntersectionObserver(functio
   gate();
   applyLang();
 })();
-
