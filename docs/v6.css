@@ -898,3 +898,12 @@ html[data-theme="light"] .term::after{color:color-mix(in srgb,var(--pink) 30%,tr
   .term p{font-size:13px;line-height:1.72}
   .term-ic{margin-bottom:12px}
 }
+
+/* v6.8: title and body sit in their own rows, so a wrapped title can never land on the text */
+@media (max-width:560px){
+  .term{display:grid;grid-template-columns:46px 1fr;grid-template-areas:"ic h" "ic p";
+    column-gap:14px;row-gap:0;align-items:start}
+  .term-ic{grid-area:ic;margin-bottom:0}
+  .term h3{grid-area:h;margin:0 0 6px}
+  .term p{grid-area:p;margin-top:0}
+}
