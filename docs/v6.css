@@ -868,3 +868,23 @@ html[data-lang="ar"] .steps li{direction:rtl}
 html[data-lang="ar"] .steps .num{order:-1}
 html[data-lang="ar"] .term{direction:rtl}
 html[data-lang="ar"] .ask{direction:rtl}
+
+/* v6.4: readable rule numerals in both themes */
+.term::after{color:color-mix(in srgb,var(--pink) 42%,transparent)!important}
+html[data-theme="light"] .term::after{color:color-mix(in srgb,var(--pink) 30%,transparent)!important}
+
+/* v6.5: stack the order-mode cards on phones so labels never overflow */
+@media (max-width:560px){
+  .modes{grid-template-columns:1fr;gap:10px}
+  .mode{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:15px 16px;text-align:start}
+  .mode-name{font-size:16px;padding-inline:0!important}
+  .mode-sub{grid-column:1/-1;margin-top:3px}
+  .mode-n{position:static;order:-1;font-size:12px}
+}
+
+/* v6.6: keep the instant-strip copy off the screen edge on phones */
+.instant-strip{padding-inline:clamp(16px,4vw,28px)}
+@media (max-width:560px){
+  .strip-title{font-size:clamp(24px,7.2vw,30px);line-height:1.12}
+  .strip-lede{font-size:14.5px}
+}
