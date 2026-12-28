@@ -656,7 +656,34 @@ function watchPh(node){ paintPh(node); }
     });
     var sd = $('subDepts');
     if (sd) sd.hidden = dept !== 'electronics';
+    writeShelf();
   }
+
+  /* the shelf lives in the URL, so a shared link opens on the same shelf and Back works */
+  var shelfFirst = true;
+  function shelfHash() {
+    if (mode === 'all' && dept === 'all' && sub === 'all') return '';
+    return '#s=' + (mode !== 'all' ? mode + ':' : '') + dept + (sub !== 'all' ? '.' + sub : '');
+  }
+  function writeShelf() {
+    var h = shelfHash(), cur = location.hash || '';
+    if (h === cur) { shelfFirst = false; return; }
+    if (h === '' && cur.indexOf('#s=') !== 0) { shelfFirst = false; return; }
+    try {
+      var url = location.pathname + location.search + h;
+      if (shelfFirst) history.replaceState(null, '', url); else history.pushState(null, '', url);
+    } catch (e) {}
+    shelfFirst = false;
+  }
+  function readShelf() {
+    var m = /^#s=(?:([a-z]+):)?([a-z]+)(?:\.([a-z]+))?$/.exec(location.hash || '');
+    if (!m) return false;
+    if (m[1] === 'instant' || m[1] === 'order') mode = m[1]; else mode = 'all';
+    dept = m[2] || 'all';
+    sub = m[3] || 'all';
+    return true;
+  }
+  window.addEventListener('popstate', function () { shelfFirst = true; if (readShelf()) paint(); });
 
   function wireShop() {
     document.querySelectorAll('[data-mode]').forEach(function (b) {
@@ -764,6 +791,7 @@ function watchPh(node){ paintPh(node); }
   petals();
   reveal();
   strip();
+  readShelf();
   wireShop();
   gate();
   applyLang();
