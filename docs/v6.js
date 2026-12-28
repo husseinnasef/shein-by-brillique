@@ -121,6 +121,7 @@ function watchPh(node){ paintPh(node); }
       "owner.story.4": "Later she found the word already existed, printed on a medicine box. She had it first.",
       "foot.line": "Clothes on order, accessories in hand.",
       "badge.instant": "In hand",
+      "price.tag": "Price",
       "grid.loading": "Getting the shelf ready…",
       "grid.empty": "Try another shelf.",
       "aria.ig": "Open this piece on Instagram",
@@ -220,6 +221,7 @@ function watchPh(node){ paintPh(node); }
       "owner.story.4": "بعدين عرفت إن الكلمة موجودة قبل كده، مطبوعة على علبة دوا. هي اللي سبقت.",
       "foot.line": "هدوم بالأوردر، وإكسسوارز في إيدك.",
       "badge.instant": "متوفر",
+      "price.tag": "السعر",
       "grid.loading": "بنجهّز الرف…",
       "grid.empty": "جرّبي رف تاني.",
       "aria.ig": "افتحي القطعة على إنستجرام",
@@ -580,6 +582,11 @@ function watchPh(node){ paintPh(node); }
     if (p.sec === 'acc') {
       var b = el('span', 'badge', t('badge.instant'));
       c.appendChild(b);
+    }
+    if (p.pr) {
+      var pr = el('span', 'price');
+      pr.textContent = t('price.tag') + ' ' + p.pr;
+      c.appendChild(pr);
     }
     return c;
   }
