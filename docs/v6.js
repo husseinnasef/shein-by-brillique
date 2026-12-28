@@ -121,6 +121,8 @@ function watchPh(node){ paintPh(node); }
       "owner.story.4": "Later she found the word already existed, printed on a medicine box. She had it first.",
       "foot.line": "Clothes on order, accessories in hand.",
       "badge.instant": "In hand",
+      "grid.loading": "Getting the shelf ready…",
+      "grid.empty": "Try another shelf.",
       "aria.ig": "Open this piece on Instagram",
       "aria.wa": "Order this on WhatsApp",
       "intro.skip": "Skip",
@@ -218,6 +220,8 @@ function watchPh(node){ paintPh(node); }
       "owner.story.4": "بعدين عرفت إن الكلمة موجودة قبل كده، مطبوعة على علبة دوا. هي اللي سبقت.",
       "foot.line": "هدوم بالأوردر، وإكسسوارز في إيدك.",
       "badge.instant": "متوفر",
+      "grid.loading": "بنجهّز الرف…",
+      "grid.empty": "جرّبي رف تاني.",
       "aria.ig": "افتحي القطعة على إنستجرام",
       "aria.wa": "اطلبيها على واتساب",
       "intro.skip": "عدّي",
@@ -583,6 +587,8 @@ function watchPh(node){ paintPh(node); }
   function renderGrid(reset) {
     var host = $('grid');
     if (!host) return;
+    var lm = document.getElementById('gridLoad');
+    if (lm && lm.parentNode) lm.parentNode.removeChild(lm);
     if (reset) { host.innerHTML = ''; shown = 0; }
     var to = Math.min(shown + BATCH, current.length);
     var frag = document.createDocumentFragment();
@@ -593,6 +599,13 @@ function watchPh(node){ paintPh(node); }
     }
     host.appendChild(frag);
     shown = to;
+    if (!current.length) {
+      var em = el('div', 'grid-msg empty');
+      var ep = el('p');
+      ep.textContent = t('grid.empty');
+      em.appendChild(ep);
+      host.appendChild(em);
+    }
     var more = $('moreBtn');
     if (more) {
       var left = current.length - to;
