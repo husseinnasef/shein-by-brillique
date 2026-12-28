@@ -1,4 +1,10 @@
 (function () {
+/* reveal is opt-in: sections stay visible unless this script is running */
+var ROOT = document.documentElement;
+try { ROOT.classList.add('js-reveal'); } catch (e) {}
+function revealAll() { try { ROOT.classList.remove('js-reveal'); } catch (e) {} }
+window.addEventListener('error', revealAll);
+
 /* sprite loader: cards paint their chunk as soon as they are created */
 function paintPh(node){
   if (!node || node.dataset.painted) return;
@@ -313,7 +319,7 @@ function watchPh(node){ paintPh(node); }
     if (!intro || intro.classList.contains('done')) return;
     intro.classList.add('done');
     document.body.classList.add('intro-done');
-    setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 900);
+    setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 300);
   }
   if (intro) {
     var seen = false;
@@ -327,7 +333,9 @@ function watchPh(node){ paintPh(node); }
     } else {
       try { sessionStorage.setItem('brillique-intro', '1'); } catch (e) {}
       intro.addEventListener('click', endIntro);
-      setTimeout(endIntro, 1600);
+      var lastBeat = intro.querySelector('.intro-petal.c') || intro.querySelector('.intro-sub') || intro;
+      lastBeat.addEventListener('animationend', endIntro);
+      setTimeout(endIntro, 1400);
     }
   }
 
@@ -378,16 +386,35 @@ function watchPh(node){ paintPh(node); }
   /* ---------------- reveal ---------------- */
   function reveal() {
     var nodes = document.querySelectorAll('[data-reveal]');
+    function show(el) { if (el && !el.classList.contains('in')) el.classList.add('in'); }
+    function showVisible() {
+      for (var i = 0; i < nodes.length; i++) {
+        var r = nodes[i].getBoundingClientRect();
+        if (r.top < window.innerHeight + 120 && r.bottom > -120) show(nodes[i]);
+      }
+    }
     if (!('IntersectionObserver' in window)) {
-      for (var i = 0; i < nodes.length; i++) nodes[i].classList.add('in');
+      for (var i = 0; i < nodes.length; i++) show(nodes[i]);
       return;
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
       });
-    }, { rootMargin: '90px' });
+    }, { rootMargin: '120px' });
     for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
+    /* belt and braces: if the observer never fires, a scroll or a timer still shows everything */
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; showVisible(); });
+    }, { passive: true });
+    window.addEventListener('resize', showVisible);
+    showVisible();
+    setTimeout(function () {
+      for (var k = 0; k < nodes.length; k++) show(nodes[k]);
+    }, 5000);
   }
 
   /* ---------------- petals ---------------- */
