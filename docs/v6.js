@@ -696,7 +696,7 @@ function watchPh(node){ paintPh(node); }
     var fab = document.querySelector('.fab');
     if (!fab) return;
     var off = false;
-    var risky = '.chip,.card,.mode,.term,.step,.contact-row a,.strip-card,.btn,.depts,.subdepts,.terms-grid';
+    var risky = 'p,li,a,button,h1,h2,h3,img,svg,.chip,.card,.mode,.term,.step,.strip-card,.contact-row a,.depts,.subdepts,.terms-grid';
     function check() {
       var r = fab.getBoundingClientRect();
       var els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2) || [];
