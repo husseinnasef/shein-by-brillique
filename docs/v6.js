@@ -690,6 +690,28 @@ function watchPh(node){ paintPh(node); }
     });
   }
 
+
+  /* ---------------- the floating order button steps out of the way ------------- */
+  function fabGuard() {
+    var fab = document.querySelector('.fab');
+    if (!fab) return;
+    var off = false;
+    var risky = '.chip,.card,.mode,.term,.step,.contact-row a,.strip-card,.btn,.depts,.subdepts,.terms-grid';
+    function check() {
+      var r = fab.getBoundingClientRect();
+      var els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2) || [];
+      var over = els.some(function (e) {
+        if (e === fab || fab.contains(e)) return false;
+        return e.matches && e.matches(risky);
+      });
+      if (over !== off) { off = over; fab.classList.toggle('fab--off', off); }
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    setTimeout(check, 400);
+    check();
+  }
+
   /* ---------------- boot ---------------- */
   document.addEventListener('DOMContentLoaded', function () {});
   petals();
@@ -698,4 +720,5 @@ function watchPh(node){ paintPh(node); }
   wireShop();
   gate();
   applyLang();
+  fabGuard();
 })();
