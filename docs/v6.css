@@ -913,3 +913,60 @@ html[data-theme="light"] .term::after{color:color-mix(in srgb,var(--pink) 30%,tr
   .term h3{grid-area:h;margin:0 0 6px}
   .term p{grid-area:p;margin-top:0}
 }
+
+
+/* ---------- type scale: one ratio, few steps ---------- */
+:root{
+  --fs-1:12px;
+  --fs-2:15px;
+  --fs-3:17px;
+  --fs-4:19px;
+  --fs-5:clamp(26px,3.4vw,34px);
+  --fs-6:clamp(34px,5.6vw,58px);
+  --fs-7:clamp(54px,12vw,140px);
+  --lh-body:1.6;
+  --lh-lede:1.7;
+}
+html[lang="ar"],[dir="rtl"]{ --fs-2:16px; --fs-3:18px; --fs-4:20px; --lh-body:1.85; --lh-lede:1.9; }
+
+.mono,.kicker,.count,.eyebrow,.foot-line,.owner-role,.gate-note,.strip-count{font-size:var(--fs-1);line-height:1.4}
+.pledges span,.steps p,.ask p,.mode-sub,.aside,.strip-count,.note,.shop-note,.gate-note{font-size:var(--fs-2);line-height:var(--lh-body)}
+.sec-lede,.lede,.strip-lede,.owner-story p,.shop-block-lede{font-size:var(--fs-3);line-height:var(--lh-lede)}
+.steps h3,.ask h3{font-size:var(--fs-3);line-height:1.35}
+.mode-name,.door span{font-size:var(--fs-4);line-height:1.25}
+.strip-title,.story-title,.shop-block-title{font-size:var(--fs-5);line-height:1.2}
+.sec-head h2{font-size:var(--fs-6);line-height:1.04}
+.hero-title{font-size:var(--fs-7)}
+.hero-sub{font-size:clamp(18px,2.6vw,26px);line-height:1.25}
+.owner-name{font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.foot-brand{font-size:var(--fs-5)}
+.steps .num{font-size:var(--fs-4)}
+.aside{line-height:var(--lh-body) !important}
+
+/* ---------- the shop block and the owner block ---------- */
+.shop-block{margin-top:clamp(20px,3vw,32px);padding:clamp(18px,2.6vw,26px);border:1px solid var(--line);
+  border-radius:24px;background:var(--panel)}
+.contact-row{display:flex;flex-wrap:wrap;gap:10px}
+.contact-row a{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid var(--line);
+  border-radius:999px;background:var(--panel-2);color:var(--fg);font-size:var(--fs-1);line-height:1;
+  transition:transform .3s var(--ease),border-color .3s,color .3s}
+.contact-row a:hover{transform:translateY(-2px);border-color:var(--pink);color:var(--pink)}
+.contact-row svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.contact-row svg path[d^="M12.04"],.contact-row svg path[d^="M14.6"],.contact-row svg path[d^="M15.9"]{fill:currentColor;stroke:none}
+.contact-row svg .fill{fill:currentColor;stroke:none}
+.socials svg{stroke-width:1.9}
+.owner-block{margin-top:clamp(34px,4.4vw,56px);padding-top:clamp(26px,3.4vw,40px);
+  border-top:1px solid var(--line-soft);display:grid;justify-items:center;text-align:center}
+.owner-block .owner-story{margin-top:clamp(22px,3vw,32px);max-width:min(62ch,100%);text-align:start}
+.owner-block .story-title{margin-bottom:4px}
+.owner-links{display:flex;gap:10px;margin-top:20px}
+.owner-links a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--muted);transition:color .3s,border-color .3s}
+.owner-links a:hover{color:var(--pink);border-color:var(--pink)}
+.owner-links svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.owner-links svg path[d^="M14.6"]{fill:currentColor;stroke:none}
+@media (max-width:560px){
+  .contact-row{gap:8px}
+  .contact-row a{padding:9px 13px}
+}
