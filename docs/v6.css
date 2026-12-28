@@ -970,3 +970,20 @@ html[lang="ar"],[dir="rtl"]{ --fs-2:16px; --fs-3:18px; --fs-4:20px; --lh-body:1.
   .contact-row{gap:8px}
   .contact-row a{padding:9px 13px}
 }
+
+/* ---------- v7.0: the scale is the only scale ---------- */
+html[data-lang="ar"]{--fs-2:16px;--fs-3:18px;--fs-4:20px;--lh-body:1.85;--lh-lede:1.9}
+html .lede,html .sec-lede,html .strip-lede,html .owner-story p,html .shop-block-lede{font-size:var(--fs-3)!important;line-height:var(--lh-lede)!important}
+html .steps p,html .ask p,html .mode-sub,html .aside,html .note,html .shop-note,html .strip-count,html .gate-note,html .pledges span,html .shop-block p{font-size:var(--fs-2)!important;line-height:var(--lh-body)!important}
+html .steps h3,html .ask h3,html .term p{font-size:var(--fs-2)!important;line-height:var(--lh-body)!important}
+html .term h3,html .steps h3,html .ask h3{font-size:var(--fs-4)!important;line-height:1.4!important}
+html .mode-name,html .door span{font-size:var(--fs-4)!important;line-height:1.25!important}
+html .strip-title,html .story-title,html .shop-block-title{font-size:var(--fs-5)!important;line-height:1.22!important}
+html .sec-head h2{font-size:var(--fs-6)!important;line-height:1.06!important}
+html .hero-title{font-size:var(--fs-7)!important}
+html[data-lang="ar"] .hero-title{font-size:clamp(42px,9vw,100px)!important;line-height:1.42!important}
+html .kicker,html .mono,html .count,html .eyebrow,html .foot-line,html .owner-role,html .contact-row a{font-size:var(--fs-1)!important}
+html .hero-sub{font-size:clamp(18px,2.6vw,26px)!important;line-height:1.3!important}
+html[data-lang="ar"] .hero-sub{font-size:clamp(18px,3vw,28px)!important;line-height:1.6!important}
+html .owner-name{font-size:clamp(22px,2.6vw,30px)!important;line-height:1.25!important}
+html[data-lang="ar"] .owner-name,html[data-lang="ar"] .shop-block-title,html[data-lang="ar"] .strip-title,html[data-lang="ar"] .story-title{line-height:1.5!important}
