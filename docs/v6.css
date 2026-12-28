@@ -1089,3 +1089,55 @@ section{padding-bottom:max(clamp(64px,8vw,120px),104px)}
   body{padding-bottom:58px}
   .fab{transform:none!important}
 }
+
+/* ================= v9.1: the tagline gets its own space under the wordmark ================= */
+.hero-title{padding-bottom:.16em}
+.hero-sub{margin-top:clamp(12px,2.2vw,26px)}
+html[data-lang="ar"] .hero-title{padding-bottom:.1em}
+html[data-lang="ar"] .hero-sub{margin-top:clamp(12px,2.2vw,26px)}
+
+/* ================= v9.2: drawer rows, one alignment and one rhythm ================= */
+.mmenu-links a{display:flex;align-items:center;gap:14px;justify-content:flex-start;text-align:start;
+  padding-inline:8px;border-radius:12px;
+  transition:color .25s,background .25s,padding-inline-start .3s var(--ease)}
+.mmenu-links a>span{flex:1 1 auto;min-width:0;text-align:start;white-space:normal}
+html[data-lang="ar"] .mmenu-links a>span{text-align:right}
+.mmenu-links a::after{flex:0 0 auto;margin-inline-start:auto;transition:transform .3s var(--ease)}
+.mmenu-links a:hover,.mmenu-links a:focus-visible{background:rgba(255,142,196,.10)}
+.mmenu-links a:hover::after,.mmenu-links a:focus-visible::after{transform:translateX(5px)}
+html[data-lang="ar"] .mmenu-links a:hover::after,html[data-lang="ar"] .mmenu-links a:focus-visible::after{transform:translateX(-5px)}
+
+/* the drawer's order row reads exactly like the bar on the page */
+.mmenu-wa{height:56px;margin-top:12px;padding:0 16px;border-radius:14px;
+  font-size:14px;font-weight:700;letter-spacing:.01em;text-transform:none;
+  transition:transform .3s var(--ease),filter .3s}
+.mmenu-wa svg{width:22px;height:22px}
+.mmenu-wa:hover,.mmenu-wa:focus-visible{transform:translateY(-2px);filter:brightness(1.05)}
+
+/* ================= v9.3: the drawer slides in and out instead of snapping ================= */
+.mmenu{display:block;visibility:hidden;pointer-events:none;transition:visibility 0s linear .5s}
+.mmenu.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.mmenu-panel{transition:transform .5s var(--ease);will-change:transform}
+.mmenu-scrim{transition:opacity .35s var(--ease)}
+
+/* ================= v9.4: theme switch fades colours instead of cutting ================= */
+html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{
+  transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease),
+    fill .4s var(--ease),stroke .4s var(--ease),box-shadow .4s var(--ease)!important}
+
+/* ================= v9.5: entrance and hover motion ================= */
+[data-reveal]{transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.grid .card{animation:cardIn .5s var(--ease) backwards}
+.card:focus-within{transform:translateY(-4px);border-color:var(--pink)}
+.btn:focus-visible,.chip:focus-visible,.mode:focus-visible,.card-hit:focus-visible,
+.mmenu-x:focus-visible,.nav-burger:focus-visible,.fab:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .mmenu-panel{transition:none}
+  .grid .card{animation:none}
+  [data-reveal]{transform:none}
+}
+
+/* ================= v9.6: the Instagram mark reads at phone size ================= */
+.socials svg.ig,.socials.small svg.ig,.owner-links svg.ig,.contact-row svg.ig,.card-act svg.ig{fill:currentColor;stroke:none}
+.socials svg,.socials.small svg,.owner-links svg,.contact-row svg{width:20px;height:20px}
+.card-act svg{width:19px;height:19px}
