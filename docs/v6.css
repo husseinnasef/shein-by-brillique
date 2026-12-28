@@ -1126,8 +1126,11 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
     fill .4s var(--ease),stroke .4s var(--ease),box-shadow .4s var(--ease)!important}
 
 /* ================= v9.5: entrance and hover motion ================= */
-[data-reveal]{transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.grid .card{animation:cardIn .5s var(--ease) backwards}
+[data-reveal]{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+html.js-reveal [data-reveal]:not(.in){opacity:0;transform:translateY(14px)}
+html.js-reveal [data-reveal].in{opacity:1;transform:none}
+.grid .card{opacity:1;transform:none;animation:cardIn .5s var(--ease) backwards}
+.grid .card:hover{transform:translateY(-6px)}
 .card:focus-within{transform:translateY(-4px);border-color:var(--pink)}
 .btn:focus-visible,.chip:focus-visible,.mode:focus-visible,.card-hit:focus-visible,
 .mmenu-x:focus-visible,.nav-burger:focus-visible,.fab:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
@@ -1141,3 +1144,17 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
 .socials svg.ig,.socials.small svg.ig,.owner-links svg.ig,.contact-row svg.ig,.card-act svg.ig{fill:currentColor;stroke:none}
 .socials svg,.socials.small svg,.owner-links svg,.contact-row svg{width:20px;height:20px}
 .card-act svg{width:19px;height:19px}
+
+/* ================= v9.7: the intro runs on white and clears fast ================= */
+#intro{background:#fff;transition:opacity .32s var(--ease),visibility .32s}
+#intro .intro-in{padding:clamp(18px,4vw,34px)}
+#intro .intro-halo{animation-duration:.55s}
+#intro .intro-rabbit{filter:drop-shadow(0 10px 26px rgba(225,58,127,.22)) drop-shadow(0 2px 8px rgba(42,16,32,.12));animation-duration:.55s}
+#intro .intro-word{position:static;bottom:auto;margin:0;color:#2a1020;animation:v5word .45s var(--ease) .12s both}
+#intro .intro-sub{color:#c22268;animation:v5word .45s var(--ease) .2s both}
+#intro .intro-petal{animation-duration:.6s}
+#intro .intro-petal.a{animation-delay:.05s}
+#intro .intro-petal.b{animation-delay:.1s}
+#intro .intro-petal.c{animation-delay:.15s}
+#skip{color:#2a1020;border-color:rgba(42,16,32,.16);background:#fff}
+#skip:hover{border-color:#c22268;color:#c22268}
