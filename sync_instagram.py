@@ -191,7 +191,15 @@ def classify(cap, account):
 
 
 def section(dept, account):
-    return 'acc' if dept == 'accessories' or account == 'brillique9' else 'shein'
+    """Physical stock, kept deliberately separate from the shelf.
+
+    'acc' = in hand today, 'shein'/'sheglam' = by order. This is a fact about the
+    piece, not a property of its department, so it is never derived from dept:
+    re-labelling an item must never move it between in hand and by order. A new
+    post starts as by order and is switched to in hand only when the owner says
+    that piece is physically in hand.
+    """
+    return 'shein'
 
 
 def clean_caption(cap):
@@ -251,6 +259,10 @@ def seed_from_datajs():
             rec['sp'] = p['sp']
         if 'img' in p:
             rec['img'] = p['img']
+        if 'tl' in p:
+            rec['tl'] = p['tl']
+        if 'pr' in p:
+            rec['pr'] = p['pr']
         records.append(rec)
     print('seeded catalogue.json with %d records from data5.js' % len(records))
     return records
@@ -281,6 +293,10 @@ def write_datajs(records):
             p['sp'] = r['sp']
         elif 'img' in r:
             p['img'] = r['img']
+        if r.get('tl'):
+            p['tl'] = r['tl']
+        if r.get('pr'):
+            p['pr'] = r['pr']
         pieces.append(p)
     body = ('window.PIECES=' + json.dumps(pieces, ensure_ascii=False, separators=(',', ':')) +
             ';\nwindow.SPRITE={"cols":6,"rows":8,"tw":300,"th":400};\n')
@@ -346,7 +362,7 @@ def main():
                 'account': account,
                 'date': date,
                 'dept': dept,
-                'sec': section(dept, account),
+                'sec': section(dept, account),  # physical stock, independent of dept
                 't': first_line(cap),
                 's': sizes(cap),
                 'url': 'https://www.instagram.com/p/%s/' % code,
@@ -364,15 +380,12 @@ def main():
         print('dry run: %d new, nothing written' % len(added))
         return 0 if not failures else 1
 
-    if added:
-        save_catalogue(records)
-        write_datajs(records)
-        print('wrote docs/catalogue.json and docs/data5.js (%d records)' % len(records))
-    else:
-        # still normalise the catalogue file if it did not exist yet
-        if not os.path.exists(CATALOGUE):
-            save_catalogue(records)
-            write_datajs(records)
+    # always write both, in this order, so the page can never lag the catalogue:
+    # a half-finished run leaves either the old pair or the new pair, never one
+    # file ahead of the other.
+    save_catalogue(records)
+    write_datajs(records)
+    print('wrote docs/catalogue.json and docs/data5.js (%d records)' % len(records))
 
     if failures:
         print('FAILED: ' + ' | '.join(failures))
