@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brillique.mgotz.com/sitemap.xml
