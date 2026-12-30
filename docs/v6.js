@@ -1,9 +1,23 @@
 (function () {
-/* reveal is opt-in: sections stay visible unless this script is running */
+/* Scroll reveals run only when motion is allowed and observers are available.
+   Without JS, or after an error, content remains visible. */
 var ROOT = document.documentElement;
-try { ROOT.classList.add('js-reveal'); } catch (e) {}
+var motionPreference = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+var reducedMotionOnLoad = !!(motionPreference && motionPreference.matches);
+var canObserveMotion = 'IntersectionObserver' in window;
+if (!reducedMotionOnLoad && canObserveMotion) {
+  try { ROOT.classList.add('js-reveal'); } catch (e) {}
+}
 function revealAll() { try { ROOT.classList.remove('js-reveal'); } catch (e) {} }
 window.addEventListener('error', revealAll);
+if (motionPreference && motionPreference.addEventListener) {
+  motionPreference.addEventListener('change', function (event) {
+    if (!event.matches) return;
+    revealAll();
+    document.querySelectorAll('[data-reveal]').forEach(function (node) { node.classList.add('in'); });
+    document.querySelectorAll('.grid .card,.strip-rail .strip-card').forEach(function (node) { node.classList.add('motion-in'); });
+  });
+}
 
 /* sprite loader: cards paint their chunk as soon as they are created */
 function paintPh(node){
@@ -437,18 +451,13 @@ function watchPh(node){ paintPh(node); }
   onScroll();
 
   /* ---------------- reveal ---------------- */
-  /* nothing may stay invisible: after the first paint every block is revealed
-     whether or not its observer fired, and again on any late layout change */
-  function revealSafety() {
-    setTimeout(revealAll, 1400);
-    setTimeout(revealAll, 3200);
-    window.addEventListener('load', function () { setTimeout(revealAll, 800); });
-    window.addEventListener('resize', function () { setTimeout(revealAll, 400); });
-  }
-
   function reveal() {
     var nodes = document.querySelectorAll('[data-reveal]');
     function show(el) { if (el && !el.classList.contains('in')) el.classList.add('in'); }
+    if (reducedMotionOnLoad || !canObserveMotion) {
+      for (var i = 0; i < nodes.length; i++) show(nodes[i]);
+      return;
+    }
     function showVisible() {
       for (var i = 0; i < nodes.length; i++) {
         var r = nodes[i].getBoundingClientRect();
@@ -465,7 +474,7 @@ function watchPh(node){ paintPh(node); }
       });
     }, { rootMargin: '120px' });
     for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
-    /* belt and braces: if the observer never fires, a scroll or a timer still shows everything */
+    /* Scroll and resize checks reveal any section that enters the viewport. */
     var ticking = false;
     window.addEventListener('scroll', function () {
       if (ticking) return;
@@ -474,9 +483,63 @@ function watchPh(node){ paintPh(node); }
     }, { passive: true });
     window.addEventListener('resize', showVisible);
     showVisible();
-    setTimeout(function () {
-      for (var k = 0; k < nodes.length; k++) show(nodes[k]);
-    }, 5000);
+  }
+
+  /* Cards wait for their own turn in the viewport, like the YEN section reveals. */
+  var cardObserver = null;
+  function observeMotionCard(card) {
+    if (!card || card.classList.contains('motion-in')) return;
+    if (reducedMotionOnLoad || !canObserveMotion) {
+      card.classList.add('motion-in');
+      return;
+    }
+    if (!cardObserver) {
+      try {
+        cardObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('motion-in');
+            cardObserver.unobserve(entry.target);
+          });
+        }, { rootMargin: '90px 0px', threshold: 0.08 });
+      } catch (e) {
+        revealAll();
+        card.classList.add('motion-in');
+        return;
+      }
+    }
+    cardObserver.observe(card);
+  }
+  function observeMotionCards(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.grid .card,.strip-rail .strip-card').forEach(observeMotionCard);
+  }
+
+  /* Product and strip photos fade in only after the browser can decode them. */
+  function softenImage(image) {
+    if (!image || image.__brilliqueSoftImage) return;
+    image.__brilliqueSoftImage = true;
+    image.classList.add('soft-image');
+    var done = false;
+    function revealImage() {
+      if (done) return;
+      done = true;
+      function showImage() { requestAnimationFrame(function () { image.classList.add('soft-image-in'); }); }
+      if (typeof image.decode === 'function') {
+        try {
+          var decoded = image.decode();
+          if (decoded && typeof decoded.then === 'function') { decoded.then(showImage, showImage); return; }
+        } catch (e) {}
+      }
+      showImage();
+    }
+    image.addEventListener('load', revealImage, { once: true });
+    image.addEventListener('error', revealImage, { once: true });
+    if ((image.currentSrc || image.getAttribute('src') || image.getAttribute('srcset')) && image.complete) revealImage();
+  }
+  function softenExistingImages(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.card img,.strip-card img,.owner-photo img').forEach(softenImage);
   }
 
   /* ---------------- petals ---------------- */
@@ -617,7 +680,8 @@ function watchPh(node){ paintPh(node); }
     hit.setAttribute('aria-label', t('aria.ig'));
     if (p.img) {
       var im = el('img');
-      im.src = p.img; im.alt = p.t || ''; im.loading = 'lazy'; im.decoding = 'async';
+      softenImage(im);
+      im.alt = p.t || ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = p.img;
       hit.appendChild(im);
     } else {
       var ph = el('div', 'ph');
@@ -659,15 +723,19 @@ function watchPh(node){ paintPh(node); }
     if (!host) return;
     var lm = document.getElementById('gridLoad');
     if (lm && lm.parentNode) lm.parentNode.removeChild(lm);
-    if (reset) { host.innerHTML = ''; shown = 0; }
+    if (reset) {
+      if (cardObserver) cardObserver.disconnect();
+      host.innerHTML = ''; shown = 0;
+    }
     var to = Math.min(shown + BATCH, current.length);
     var frag = document.createDocumentFragment();
     for (var i = shown; i < to; i++) {
       var c = cardEl(current[i]);
-      c.style.animationDelay = Math.min(300, (i - shown) * 18) + 'ms';
+      c.style.setProperty('--motion-delay', Math.min(300, (i - shown) * 18) + 'ms');
       frag.appendChild(c);
     }
     host.appendChild(frag);
+    observeMotionCards(document);
     shown = to;
     if (!current.length) {
       var em = el('div', 'grid-msg empty');
@@ -839,7 +907,8 @@ function watchPh(node){ paintPh(node); }
       c.setAttribute('aria-label', t('aria.ig'));
       if (p.img) {
         var im2 = el('img');
-        im2.src = p.img; im2.alt = p.t || ''; im2.loading = 'lazy'; im2.decoding = 'async';
+        softenImage(im2);
+        im2.alt = p.t || ''; im2.loading = 'lazy'; im2.decoding = 'async'; im2.src = p.img;
         c.appendChild(im2);
       } else {
         var ph = el('div', 'ph');
@@ -850,10 +919,10 @@ function watchPh(node){ paintPh(node); }
         c.appendChild(ph);
         watchPh(ph);
       }
-      c.style.animation = 'cardIn .6s var(--ease) both';
-      c.style.animationDelay = (i * 45) + 'ms';
+      c.style.setProperty('--motion-delay', Math.min(320, i * 42) + 'ms');
       rail.appendChild(c);
     });
+    observeMotionCards(rail);
   }
 
   /* ---------------- gate ---------------- */
@@ -891,10 +960,10 @@ function watchPh(node){ paintPh(node); }
 
   /* ---------------- boot ---------------- */
   document.addEventListener('DOMContentLoaded', function () {});
+  softenExistingImages(document);
   petals();
   reveal();
   strip();
-  revealSafety();
   readShelf();
   wireShop();
   gate();

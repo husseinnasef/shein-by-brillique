@@ -1348,3 +1348,53 @@ html[data-theme="light"] .tlabel{background:rgba(255,255,255,.9);color:#2a1020;
   display:inline-flex;align-items:center;gap:8px}
 .size-line::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--solid);flex:0 0 auto}
 html[dir="rtl"] .size-line{font-family:'Tajawal',system-ui,sans-serif}
+
+/* ---------------- motion polish, scroll entrances and decoded product photos ---------------- */
+html.js-reveal .grid .card,
+html.js-reveal .strip-rail .strip-card{
+  opacity:0;
+  transform:translateY(22px) scale(.985);
+  animation:none!important;
+  transition:opacity .72s var(--ease),transform .72s var(--ease),box-shadow .45s var(--ease),border-color .4s var(--ease);
+  transition-delay:var(--motion-delay,0ms);
+}
+html.js-reveal .grid .card.motion-in,
+html.js-reveal .strip-rail .strip-card.motion-in{opacity:1;transform:none}
+html.js-reveal .grid .card.motion-in:hover{transform:translateY(-6px);transition-delay:0ms}
+html.js-reveal .strip-rail .strip-card.motion-in:hover{transform:translateY(-6px) rotate(-.6deg);transition-delay:0ms}
+.card img.soft-image,.strip-card img.soft-image,.owner-photo img.soft-image{
+  opacity:0;
+  transition:opacity .7s var(--ease),transform .85s var(--ease),filter .6s var(--ease);
+}
+.card img.soft-image.soft-image-in,.strip-card img.soft-image.soft-image-in,
+.owner-photo img.soft-image.soft-image-in{opacity:1}
+@keyframes waNudge{
+  0%,84%,100%{transform:rotate(0) scale(1)}
+  88%{transform:rotate(-8deg) scale(1.04)}
+  92%{transform:rotate(8deg) scale(1.04)}
+  96%{transform:rotate(-4deg) scale(1.02)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fab svg{transform-origin:50% 50%;animation:waNudge 4.4s ease-in-out infinite}
+  .fab:hover svg{animation:none;transform:scale(1.08) rotate(-5deg);transition:transform .35s var(--ease)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .socials a svg,.owner-links a svg,.contact-row a svg,.card-act svg,.icon-btn svg,.nav-burger svg{
+    transition:transform .4s var(--ease);transform-origin:50% 50%
+  }
+  .socials a:hover svg,.owner-links a:hover svg,.contact-row a:hover svg,.card-act:hover svg{
+    transform:rotate(-7deg) scale(1.1)
+  }
+  .icon-btn:hover svg,.nav-burger:hover svg{transform:scale(1.08) rotate(5deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  html.js-reveal .grid .card,html.js-reveal .strip-rail .strip-card,
+  html.js-reveal .grid .card.motion-in,html.js-reveal .strip-rail .strip-card.motion-in{
+    opacity:1!important;transform:none!important;animation:none!important;transition:none!important
+  }
+  .card img.soft-image,.strip-card img.soft-image,.owner-photo img.soft-image{
+    opacity:1!important;transition:none!important
+  }
+  .fab svg,.fab::after{animation:none!important}
+  .socials a svg,.owner-links a svg,.contact-row a svg,.card-act svg,.icon-btn svg,.nav-burger svg{transition:none!important}
+}
