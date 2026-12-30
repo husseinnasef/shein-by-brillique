@@ -298,6 +298,7 @@ function watchPh(node){ paintPh(node); }
   function applyLang() {
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) nodes[i].innerHTML = th(nodes[i].getAttribute('data-i18n'));
     var htmls = document.querySelectorAll('[data-i18n-html]');
